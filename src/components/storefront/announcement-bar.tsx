@@ -16,6 +16,7 @@ import { useStoreSettings } from "@/lib/queries";
  * desktop screen. Only the very first copy is exposed to assistive technology, and
  * visitors who ask for reduced motion get one plain centred line.
  *
+ * Colours (gold background, dark text) are set on `.ann-bar` in MARQUEE_CSS.
  * To reverse the direction, swap the two translateX values in `ann-marquee`.
  * To change the speed, change the duration in `.ann-track` (higher is slower).
  * To show more or fewer copies, change COPIES.
@@ -27,7 +28,7 @@ import { useStoreSettings } from "@/lib/queries";
 const COPIES = 4;
 
 const MARQUEE_CSS = `
-.ann-bar { overflow: hidden; }
+.ann-bar { overflow: hidden; background: #D4AF37; color: #2A2000; }
 .ann-track {
   display: flex;
   width: max-content;
@@ -85,7 +86,7 @@ export function AnnouncementBar() {
   if (!settings?.announcement_enabled || !text) return null;
 
   return (
-    <div className="ann-bar bg-primary py-2 text-sm font-medium text-on-primary" role="status">
+    <div className="ann-bar py-2 text-sm font-medium" role="status">
       <style>{MARQUEE_CSS}</style>
       {/* dir=ltr keeps the slide direction the same in Arabic and French; the text
           inside each copy still picks its own reading direction. */}
