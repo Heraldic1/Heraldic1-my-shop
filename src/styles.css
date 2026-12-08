@@ -28,7 +28,7 @@
 /* ── Tokens: light (canonical) ─────────────────────────────────────────────── */
 :root,
 [data-theme="light"] {
-  --bg: #faf7f4;
+  --bg: #f2e8da;
   --bg-dim: #f3efeb;
   --surface: #ffffff;
   --surface-mid: #faf7f4;
@@ -438,6 +438,11 @@
 .btn-berry:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
+}
+/* Order confirmation button (quick order and checkout). */
+.btn.btn-order:not(:disabled) {
+  background: #8ec5ff;
+  color: #111111;
 }
 .btn-danger {
   background: var(--error);

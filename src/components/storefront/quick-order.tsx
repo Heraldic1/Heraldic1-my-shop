@@ -123,7 +123,7 @@ export function QuickOrder({
           {error}
         </p>
       )}
-      <Button type="submit" variant="berry" size="lg" disabled={submitting}>
+      <Button type="submit" variant="berry" size="lg" className="btn-order" disabled={submitting}>
         {submitting ? t("checkout.placing") : t("quick.submit")}
       </Button>
     </form>

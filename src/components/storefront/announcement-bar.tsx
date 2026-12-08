@@ -16,7 +16,7 @@ import { useStoreSettings } from "@/lib/queries";
  * desktop screen. Only the very first copy is exposed to assistive technology, and
  * visitors who ask for reduced motion get one plain centred line.
  *
- * Colours (gold background, dark text) are set on `.ann-bar` in MARQUEE_CSS.
+ * Colours (dark brown background, cream text) are set on `.ann-bar` in MARQUEE_CSS.
  * To reverse the direction, swap the two translateX values in `ann-marquee`.
  * To change the speed, change the duration in `.ann-track` (higher is slower).
  * To show more or fewer copies, change COPIES.
@@ -28,7 +28,7 @@ import { useStoreSettings } from "@/lib/queries";
 const COPIES = 4;
 
 const MARQUEE_CSS = `
-.ann-bar { overflow: hidden; background: #D4AF37; color: #2A2000; }
+.ann-bar { overflow: hidden; background: #3B2418; color: #F2E8DA; }
 .ann-track {
   display: flex;
   width: max-content;
