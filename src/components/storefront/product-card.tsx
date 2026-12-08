@@ -83,7 +83,7 @@ function ProductCard({ product }: { product: CatalogueProduct }) {
         )}
 
         <span className="pc-cta">
-          <span className="btn btn-secondary btn-sm btn-block">{t("store.viewDetails")}</span>
+          <span className="btn btn-secondary btn-details btn-sm btn-block">{t("store.viewDetails")}</span>
         </span>
       </div>
     </Link>

@@ -439,9 +439,11 @@
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
-/* Order confirmation button (quick order and checkout). */
-.btn.btn-order:not(:disabled) {
+/* "View details" button on product cards. */
+.btn.btn-details,
+.btn.btn-details:hover:not(:disabled) {
   background: #8ec5ff;
+  border-color: #8ec5ff;
   color: #111111;
 }
 .btn-danger {

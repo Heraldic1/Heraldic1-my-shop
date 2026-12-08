@@ -208,7 +208,7 @@ export function CheckoutSummary({
         </p>
       )}
 
-      <Button type="submit" variant="berry" size="lg" className="btn-order" disabled={submitting}>
+      <Button type="submit" variant="berry" size="lg" disabled={submitting}>
         {submitting ? t("checkout.placing") : t("checkout.placeOrder")}
       </Button>
     </aside>
