@@ -64,7 +64,13 @@ export function QuickOrder({
       );
       return;
     }
-    setPlaced(result.token);
+    if (typeof window !== "undefined") {
+        (window as any).fbq?.("track", "Purchase", {
+          value: subtotal + (wilaya ? delivery.fee : 0),
+          currency: "DZD",
+        });
+      }
+      setPlaced(result.token);
   };
 
   const row = (label: string, value: string, strong = false) => (
