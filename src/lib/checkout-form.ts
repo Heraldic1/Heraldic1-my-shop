@@ -1,4 +1,5 @@
 import type { DeliveryMethod } from "./delivery";
+import { isHomeOnlyWilaya, isNoDeliveryWilaya } from "./wilayas";
 
 /**
  * The buyer's address form, shared by the checkout page and the order form on
@@ -27,6 +28,18 @@ export const EMPTY_CHECKOUT_FORM: CheckoutForm = {
   stopdesk_id: "",
   stopdesk_name: "",
 };
+
+/**
+ * The form as it may be submitted, or null when the wilaya is not served.
+ * Home-only wilayas (El M'Ghair) are forced to home delivery so a stale
+ * pickup choice never reaches the database.
+ */
+export function submissionForm(form: CheckoutForm): CheckoutForm | null {
+  if (isNoDeliveryWilaya(form.wilaya)) return null;
+  return isHomeOnlyWilaya(form.wilaya)
+    ? { ...form, delivery_method: "home", stopdesk_id: "", stopdesk_name: "" }
+    : form;
+}
 
 export function toCustomer(form: CheckoutForm) {
   return {
