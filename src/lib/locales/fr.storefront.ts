@@ -46,6 +46,11 @@ export const frStorefront = {
     "La boutique vous indiquera le bureau le plus proche lors de l’appel de confirmation.",
   "checkout.error.stopdesk_unavailable":
     "Le retrait au bureau n’est pas proposé dans cette wilaya. Choisissez la livraison à domicile.",
+  "checkout.error.wilaya_unavailable":
+    "La livraison n’est pas encore disponible dans cette wilaya. Veuillez en choisir une autre.",
+  "checkout.wilaya.noDelivery": "Livraison indisponible",
+  "checkout.wilaya.noDeliveryNote": "La livraison est actuellement indisponible dans : {names}.",
+  "checkout.wilaya.homeOnlyNote": "{names} : livraison à domicile uniquement.",
   "checkout.communeHint": "Commencez à taper pour voir les communes",
   "store.related": "Vous aimerez aussi",
   "store.zoom": "Agrandir la photo",
@@ -166,8 +171,9 @@ export const frStorefront = {
     "Commandez aujourd’hui et payez en espèces à la livraison. Sans carte, sans compte.",
   "home.trust.cod.title": "Paiement à la livraison",
   "home.trust.cod.body": "Vous payez en espèces à la réception, sans carte bancaire.",
-  "home.trust.delivery.title": "Livraison dans 55 wilayas",
-  "home.trust.delivery.body": "Nous livrons dans 55 wilayas via des transporteurs fiables, paiement à la livraison.",
+  "home.trust.delivery.title": "Livraison dans 58 wilayas",
+  "home.trust.delivery.body":
+    "Nous livrons dans 58 wilayas via des transporteurs fiables, paiement à la livraison.",
   "home.trust.returns.title": "Retour sous {days} jours",
   "home.trust.returns.body": "Un produit qui ne vous plaît pas peut être retourné.",
   "home.trust.support.title": "Assistance par téléphone",
