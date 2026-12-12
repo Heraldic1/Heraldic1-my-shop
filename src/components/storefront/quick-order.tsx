@@ -6,12 +6,18 @@ import { AddressFields } from "@/components/storefront/checkout-panels";
 import { CopyBox } from "@/components/storefront/copy-box";
 import { DeliveryChoice } from "@/components/storefront/delivery-choice";
 import { isDemoShop } from "@/components/storefront/demo-banner";
-import { EMPTY_CHECKOUT_FORM, toCustomer, type CheckoutForm } from "@/lib/checkout-form";
+import {
+  EMPTY_CHECKOUT_FORM,
+  submissionForm,
+  toCustomer,
+  type CheckoutForm,
+} from "@/lib/checkout-form";
 import { pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
 import { formatDzd } from "@/lib/format";
 import { useI18n } from "@/lib/i18n-context";
 import { placeOrder } from "@/lib/order";
 import { useStoreSettings, type CatalogueVariant } from "@/lib/queries";
+import { isHomeOnlyWilaya } from "@/lib/wilayas";
 
 /**
  * The order form on the product page. Most Algerian buyers order where they pick
@@ -48,13 +54,19 @@ export function QuickOrder({
     form.delivery_method,
   );
   const homeFee = resolveDelivery(settings ?? null, zones ?? [], wilaya, subtotal).fee;
-  const pickup = pickupFee(zones ?? [], wilaya);
+  // Home-only wilayas (El M'Ghair) never offer office pickup.
+  const pickup = isHomeOnlyWilaya(wilaya) ? null : pickupFee(zones ?? [], wilaya);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    const effective = submissionForm(form);
+    if (!effective) {
+      setError(t("checkout.error.wilaya_unavailable"));
+      return;
+    }
     setSubmitting(true);
     setError(null);
-    const result = await placeOrder(toCustomer(form), [{ variant_id: selected.id, quantity }]);
+    const result = await placeOrder(toCustomer(effective), [{ variant_id: selected.id, quantity }]);
     setSubmitting(false);
     if (result.error || !result.token) {
       setError(
@@ -65,12 +77,12 @@ export function QuickOrder({
       return;
     }
     if (typeof window !== "undefined") {
-        (window as any).fbq?.("track", "Purchase", {
-          value: subtotal + (wilaya ? delivery.fee : 0),
-          currency: "DZD",
-        });
-      }
-      setPlaced(result.token);
+      (window as any).fbq?.("track", "Purchase", {
+        value: subtotal + (wilaya ? delivery.fee : 0),
+        currency: "DZD",
+      });
+    }
+    setPlaced(result.token);
   };
 
   const row = (label: string, value: string, strong = false) => (
