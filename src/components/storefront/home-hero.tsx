@@ -64,10 +64,12 @@ export function HomeHero({
               <Banknote size={15} className="text-primary" aria-hidden="true" />
               {t("home.trust.cod.title")}
             </li>
-            <li className="inline-flex items-center gap-1.5">
-              <RotateCcw size={15} className="text-primary" aria-hidden="true" />
-              {t("home.trust.returns.title", { days: settings?.returns_days ?? 14 })}
-            </li>
+            {(settings?.returns_days ?? 14) > 0 && (
+              <li className="inline-flex items-center gap-1.5">
+                <RotateCcw size={15} className="text-primary" aria-hidden="true" />
+                {t("home.trust.returns.title", { days: settings?.returns_days ?? 14 })}
+              </li>
+            )}
           </ul>
         </div>
 
@@ -124,17 +126,21 @@ export function TrustBar({ returnsDays }: { returnsDays: number }) {
       title: t("home.trust.delivery.title"),
       body: t("home.trust.delivery.body"),
     },
-    {
-      icon: RotateCcw,
-      title: t("home.trust.returns.title", { days: returnsDays }),
-      body: t("home.trust.returns.body"),
-    },
+    ...(returnsDays > 0
+      ? [
+          {
+            icon: RotateCcw,
+            title: t("home.trust.returns.title", { days: returnsDays }),
+            body: t("home.trust.returns.body"),
+          },
+        ]
+      : []),
     { icon: Headphones, title: t("home.trust.support.title"), body: t("home.trust.support.body") },
   ] as const;
 
   return (
     <section className="border-b border-outline bg-surface">
-      <div className="container-page grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`container-page grid gap-6 py-8 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
         {items.map((item) => (
           <div key={item.title} className="flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-outline bg-primary/5 text-primary">
