@@ -4,7 +4,12 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { StoreLayout } from "@/components/storefront/store-layout";
 import { CopyBox } from "@/components/storefront/copy-box";
 import { AddressFields, CheckoutSummary, CodNotice } from "@/components/storefront/checkout-panels";
-import { EMPTY_CHECKOUT_FORM, toCustomer, type CheckoutForm } from "@/lib/checkout-form";
+import {
+  EMPTY_CHECKOUT_FORM,
+  submissionForm,
+  toCustomer,
+  type CheckoutForm,
+} from "@/lib/checkout-form";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/feedback";
 import { useCart } from "@/lib/cart";
@@ -15,6 +20,7 @@ import { pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
 import { DeliveryChoice } from "@/components/storefront/delivery-choice";
 import { isDemoShop } from "@/components/storefront/demo-banner";
 import { placeOrder } from "@/lib/order";
+import { isHomeOnlyWilaya } from "@/lib/wilayas";
 
 export const Route = createFileRoute("/checkout")({
   head: ({ match }) => ({ meta: [{ title: translate(match.context.locale, "checkout.title") }] }),
@@ -56,14 +62,20 @@ function CheckoutPage() {
     form.wilaya || null,
     cart.subtotal,
   ).fee;
-  const pickup = pickupFee(zones ?? [], form.wilaya || null);
+  // Home-only wilayas (El M'Ghair) never offer office pickup.
+  const pickup = isHomeOnlyWilaya(form.wilaya) ? null : pickupFee(zones ?? [], form.wilaya || null);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    const effective = submissionForm(form);
+    if (!effective) {
+      setError(t("checkout.error.wilaya_unavailable"));
+      return;
+    }
     setSubmitting(true);
     setError(null);
     const result = await placeOrder(
-      toCustomer(form),
+      toCustomer(effective),
       cart.items.map((line) => ({ variant_id: line.variantId, quantity: line.quantity })),
     );
     setSubmitting(false);
