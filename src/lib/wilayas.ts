@@ -117,6 +117,34 @@ export function wilayaLabel(name: string | null | undefined, locale: Locale): st
   return locale === "ar" ? w.ar : w.fr;
 }
 
+/**
+ * Wilayas the carrier (PACKERSDZ) does not serve at all: Bordj Badji Mokhtar,
+ * In Guezzam and Djanet. They stay visible in the picker, marked unavailable,
+ * so a buyer there sees why instead of ordering into a void.
+ */
+export const NO_DELIVERY_CODES: ReadonlySet<number> = new Set([50, 54, 56]);
+
+/** Wilayas served by home delivery only, with no office pickup: El M'Ghair. */
+export const HOME_ONLY_CODES: ReadonlySet<number> = new Set([57]);
+
+export function isNoDeliveryWilaya(name: string | null | undefined): boolean {
+  const w = wilayaByName(name);
+  return w ? NO_DELIVERY_CODES.has(w.code) : false;
+}
+
+export function isHomeOnlyWilaya(name: string | null | undefined): boolean {
+  const w = wilayaByName(name);
+  return w ? HOME_ONLY_CODES.has(w.code) : false;
+}
+
+export function noDeliveryWilayas(): readonly Wilaya[] {
+  return WILAYAS.filter((w) => NO_DELIVERY_CODES.has(w.code));
+}
+
+export function homeOnlyWilayas(): readonly Wilaya[] {
+  return WILAYAS.filter((w) => HOME_ONLY_CODES.has(w.code));
+}
+
 /** The eleven 2026 wilayas and the wilaya each was carved from (Latin names). */
 const CARVED_FROM: Readonly<Record<string, string>> = {
   Aflou: "Laghouat",
