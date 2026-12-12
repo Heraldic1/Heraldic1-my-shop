@@ -4,10 +4,57 @@ import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
-import { WILAYAS } from "@/lib/wilayas";
+import { homeOnlyWilayas, noDeliveryWilayas, NO_DELIVERY_CODES, WILAYAS } from "@/lib/wilayas";
 import { useStoreSettings } from "@/lib/queries";
 import { useCommunes } from "@/lib/communes";
 import type { CheckoutForm } from "@/lib/checkout-form";
+
+/**
+ * The wilaya picker. Wilayas the carrier does not serve stay visible, disabled
+ * and labelled, so a buyer there sees delivery is unavailable.
+ */
+function WilayaField({
+  form,
+  onChange,
+  options,
+}: {
+  form: CheckoutForm;
+  onChange: (next: CheckoutForm) => void;
+  options: readonly { code: number; fr: string; ar: string }[];
+}) {
+  const { t, locale } = useI18n();
+  return (
+    <Field label={t("checkout.wilaya")} required>
+      <Select
+        value={form.wilaya}
+        // A new wilaya invalidates the commune and the pickup office chosen
+        // for the old one.
+        onChange={(e) =>
+          onChange({
+            ...form,
+            wilaya: e.target.value,
+            commune: "",
+            delivery_method: "home",
+            stopdesk_id: "",
+            stopdesk_name: "",
+          })
+        }
+        required
+      >
+        <option value="">{t("checkout.selectWilaya")}</option>
+        {options.map((w) => {
+          const blocked = NO_DELIVERY_CODES.has(w.code);
+          return (
+            <option key={w.code} value={w.fr} disabled={blocked}>
+              {String(w.code).padStart(2, "0")} — {locale === "ar" ? w.ar : w.fr}
+              {blocked ? ` (${t("checkout.wilaya.noDelivery")})` : ""}
+            </option>
+          );
+        })}
+      </Select>
+    </Field>
+  );
+}
 
 export function AddressFields({
   form,
@@ -29,6 +76,11 @@ export function AddressFields({
   const allowed = settings?.delivery_wilayas ?? [];
   const deliverable =
     allowed.length === 0 ? WILAYAS : WILAYAS.filter((w) => allowed.includes(w.fr));
+  // Wilayas the carrier does not serve stay in the list, disabled and labelled,
+  // so a buyer there sees delivery is unavailable instead of ordering blind.
+  const options = WILAYAS.filter((w) => NO_DELIVERY_CODES.has(w.code) || deliverable.includes(w));
+  const names = (list: readonly { ar: string; fr: string }[]) =>
+    list.map((w) => (locale === "ar" ? w.ar : w.fr)).join(locale === "ar" ? "، " : ", ");
 
   return (
     <div className="flex flex-col gap-4 rounded-[16px] border border-outline bg-surface p-6">
@@ -60,31 +112,7 @@ export function AddressFields({
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("checkout.wilaya")} required>
-          <Select
-            value={form.wilaya}
-            // A new wilaya invalidates the commune and the pickup office chosen
-            // for the old one.
-            onChange={(e) =>
-              onChange({
-                ...form,
-                wilaya: e.target.value,
-                commune: "",
-                delivery_method: "home",
-                stopdesk_id: "",
-                stopdesk_name: "",
-              })
-            }
-            required
-          >
-            <option value="">{t("checkout.selectWilaya")}</option>
-            {deliverable.map((w) => (
-              <option key={w.code} value={w.fr}>
-                {String(w.code).padStart(2, "0")} — {locale === "ar" ? w.ar : w.fr}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        <WilayaField form={form} onChange={onChange} options={options} />
 
         <Field
           label={t("checkout.commune")}
@@ -107,6 +135,10 @@ export function AddressFields({
           </datalist>
         </Field>
       </div>
+      <p className="rounded-[10px] bg-surface-mid px-3 py-2 text-xs text-on-surface-muted">
+        {t("checkout.wilaya.noDeliveryNote", { names: names(noDeliveryWilayas()) })} {" "}
+        {t("checkout.wilaya.homeOnlyNote", { names: names(homeOnlyWilayas()) })}
+      </p>
 
       <Field label={t("checkout.address")} hint={t("checkout.addressHint")} required>
         <Textarea
