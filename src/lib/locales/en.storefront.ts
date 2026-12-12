@@ -46,6 +46,11 @@ export const enStorefront = {
     "The shop will tell you the nearest office when they call to confirm your order.",
   "checkout.error.stopdesk_unavailable":
     "Pickup is not offered in this wilaya. Choose home delivery.",
+  "checkout.error.wilaya_unavailable":
+    "Delivery is not available to this wilaya yet. Please choose another wilaya.",
+  "checkout.wilaya.noDelivery": "Delivery unavailable",
+  "checkout.wilaya.noDeliveryNote": "Delivery is currently unavailable in: {names}.",
+  "checkout.wilaya.homeOnlyNote": "{names}: home delivery only.",
   "checkout.communeHint": "Start typing to see the communes",
   "store.related": "You may also like",
   "store.zoom": "Enlarge photo",
@@ -163,8 +168,9 @@ export const enStorefront = {
   "home.hero.body": "Order today and pay in cash when it arrives. No card, no account.",
   "home.trust.cod.title": "Cash on delivery",
   "home.trust.cod.body": "Pay the courier in cash on arrival. No card needed.",
-  "home.trust.delivery.title": "Delivery to 55 wilayas",
-  "home.trust.delivery.body": "We deliver to 55 wilayas through trusted carriers, cash on delivery.",
+  "home.trust.delivery.title": "Delivery to 58 wilayas",
+  "home.trust.delivery.body":
+    "We deliver to 58 wilayas through trusted carriers, cash on delivery.",
   "home.trust.returns.title": "{days}-day returns",
   "home.trust.returns.body": "If a product is not right, send it back within the window.",
   "home.trust.support.title": "Phone support",
