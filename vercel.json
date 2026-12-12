@@ -3,6 +3,13 @@
   "framework": "tanstack-start",
   "buildCommand": "npm run build",
   "installCommand": "npm ci",
+  "redirects": [
+    {
+      "source": "/p/peigne-de-massage-multifonction-enzo-keratin-modele-en-4004",
+      "destination": "/product/enzo-keratin-massage-comb-en-4004",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/sw.js",
