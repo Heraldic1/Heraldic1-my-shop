@@ -23,6 +23,7 @@ export function DeliveryChoice({
   method,
   officeId,
   onChange,
+  formatFee,
 }: {
   wilaya: string;
   homeFee: number;
@@ -30,8 +31,11 @@ export function DeliveryChoice({
   method: DeliveryMethod;
   officeId: string;
   onChange: (next: { method: DeliveryMethod; officeId: string; officeName: string }) => void;
+  /** Fee renderer; the landing page passes its unspaced formatter. */
+  formatFee?: (fee: number) => string;
 }) {
   const { t, locale } = useI18n();
+  const feeText = formatFee ?? ((fee: number) => formatDzd(fee, locale));
   const offices = useQuery({
     queryKey: ["pickup_offices", wilaya] as const,
     queryFn: () => listPickupOffices({ data: { wilaya } }),
@@ -59,7 +63,7 @@ export function DeliveryChoice({
       <Icon size={17} className="shrink-0 text-primary" aria-hidden="true" />
       <span className="flex-1">{label}</span>
       <span className="font-mono font-semibold" dir="ltr">
-        {formatDzd(fee, locale)}
+        {feeText(fee)}
       </span>
     </label>
   );
