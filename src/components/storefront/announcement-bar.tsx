@@ -84,6 +84,15 @@ export function AnnouncementBar() {
   const text = settings?.announcement?.trim();
 
   if (!settings?.announcement_enabled || !text) return null;
+  return <MarqueeBar text={text} />;
+}
+
+/**
+ * The scrolling band itself, shared with the landing page, whose cash-on-
+ * delivery line must scroll the same way without depending on the shop's
+ * announcement being switched on.
+ */
+export function MarqueeBar({ text }: { text: string }) {
 
   return (
     <div className="ann-bar py-2 text-sm font-medium" role="status">
