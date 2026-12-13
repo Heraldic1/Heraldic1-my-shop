@@ -149,7 +149,7 @@ export function QuickOrder({
 }
 
 /** Same message as after a cart checkout, in place of the form. */
-function QuickOrderPlaced({ token, phone }: { token: string; phone: string }) {
+export function QuickOrderPlaced({ token, phone }: { token: string; phone: string }) {
   const { t } = useI18n();
   return (
     <div className="flex flex-col items-center gap-4 rounded-[16px] border border-outline bg-surface p-6 text-center">
