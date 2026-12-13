@@ -1,0 +1,206 @@
+import type { Locale } from "./i18n";
+import { sortVariants, type CatalogueProduct, type CatalogueVariant } from "./queries";
+
+/**
+ * Landing-page helpers.
+ *
+ * The landing page is the traffic-campaign surface, and its owner requires
+ * prices as one unspaced number ("2290 دج"), where the rest of the storefront
+ * groups digits ("2,290 دج"). That single difference is why the landing page
+ * renders its own totals instead of reusing QuickOrder as-is; everything else
+ * (delivery fees, order placement) stays on the store's shared rules.
+ */
+
+const UNIT: Record<Locale, string> = {
+  ar: "دج",
+  fr: "DA",
+  en: "DA",
+};
+
+/** "2290 دج" — no thousands separator, Western digits, like formatDzd. */
+export function formatLandingPrice(amount: number, locale: Locale = "ar"): string {
+  return `${Math.round(amount)} ${UNIT[locale]}`;
+}
+
+/** Scarcity badge rule: some stock left, but nearly gone. */
+export function isLowStock(stock: number): boolean {
+  return stock > 0 && stock <= 2;
+}
+
+/**
+ * The benefit line on a landing card: the first sentence of the product's own
+ * description, trimmed. Nothing is rewritten, so the card can never promise
+ * more than the product page does.
+ */
+export function firstSentence(text: string | null | undefined): string {
+  if (!text) return "";
+  const flat = text.replace(/\s+/g, " ").trim();
+  const match = flat.match(/^[^.!؟\n]+[.!؟]?/);
+  const sentence = (match ? match[0] : flat).trim();
+  return sentence.length > 160 ? `${sentence.slice(0, 160).trimEnd()}…` : sentence;
+}
+
+/** The variant a landing order starts from: first in stock, else the first. */
+export function defaultVariant(product: CatalogueProduct): CatalogueVariant | null {
+  const variants = sortVariants(product.product_variants);
+  return variants.find((v) => v.stock > 0) ?? variants[0] ?? null;
+}
+
+/**
+ * One line of a landing order. Ids only — prices always come from the loaded
+ * catalogue, and the database reprices on submit regardless.
+ */
+export type LandingLine = {
+  productId: string;
+  variantId: string;
+  quantity: number;
+};
+
+/** A line joined back to its catalogue product and variant for display. */
+export type ResolvedLandingLine = {
+  product: CatalogueProduct;
+  variant: CatalogueVariant;
+  quantity: number;
+};
+
+/**
+ * Add a line, merging into an existing line for the same variant. Quantity
+ * is capped at the variant's stock; a sold-out variant adds nothing.
+ */
+export function mergeLine(lines: LandingLine[], line: LandingLine, stock: number): LandingLine[] {
+  if (stock <= 0) return lines;
+  const existing = lines.find((l) => l.variantId === line.variantId);
+  if (!existing) {
+    return [...lines, { ...line, quantity: Math.min(Math.max(line.quantity, 1), stock) }];
+  }
+  return lines.map((l) =>
+    l.variantId === line.variantId
+      ? { ...l, quantity: Math.min(l.quantity + line.quantity, stock) }
+      : l,
+  );
+}
+
+/** Set one line's quantity, clamped to 1..stock. */
+export function setLineQuantity(
+  lines: LandingLine[],
+  variantId: string,
+  quantity: number,
+  stock: number,
+): LandingLine[] {
+  return lines.map((l) =>
+    l.variantId === variantId
+      ? { ...l, quantity: Math.min(Math.max(quantity, 1), Math.max(stock, 1)) }
+      : l,
+  );
+}
+
+/** Drop one line by variant. */
+export function removeLine(lines: LandingLine[], variantId: string): LandingLine[] {
+  return lines.filter((l) => l.variantId !== variantId);
+}
+
+/**
+ * Join lines to the catalogue for display and totals. Lines whose variant
+ * vanished or sold out since selection are dropped, quantities re-clamped
+ * to current stock — the form can never offer what the database would
+ * refuse.
+ */
+export function resolveLines(
+  lines: LandingLine[],
+  products: CatalogueProduct[],
+): ResolvedLandingLine[] {
+  const resolved: ResolvedLandingLine[] = [];
+  for (const line of lines) {
+    const product = products.find((p) => p.id === line.productId);
+    const variant = product?.product_variants.find((v) => v.id === line.variantId && v.is_active);
+    if (!product || !variant || variant.stock <= 0) continue;
+    resolved.push({
+      product,
+      variant,
+      quantity: Math.min(Math.max(line.quantity, 1), variant.stock),
+    });
+  }
+  return resolved;
+}
+
+/** Display subtotal of resolved lines, from live variant prices. */
+export function linesSubtotal(resolved: ResolvedLandingLine[]): number {
+  return resolved.reduce((sum, l) => sum + l.variant.price * l.quantity, 0);
+}
+
+/**
+ * Ready-made bundles that reach the free-delivery threshold. Defined by
+ * slug and quantity only — prices, stock and totals are resolved live from
+ * the catalogue, so a price change can never leave a stale bundle total on
+ * the page.
+ */
+export type LandingBundle = {
+  id: "cheapest" | "stocked" | "care";
+  nameKey: "landing.bundleCheapest" | "landing.bundleStocked" | "landing.bundleCare";
+  items: { slug: string; quantity: number }[];
+};
+
+export const LANDING_BUNDLES: LandingBundle[] = [
+  {
+    id: "cheapest",
+    nameKey: "landing.bundleCheapest",
+    items: [
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 1 },
+      { slug: "medicube-deep-vita-a-retinol-serum", quantity: 1 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
+      { slug: "medicube-collagen-night-wrapping-mask", quantity: 1 },
+    ],
+  },
+  {
+    id: "stocked",
+    nameKey: "landing.bundleStocked",
+    items: [
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 2 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
+    ],
+  },
+  {
+    id: "care",
+    nameKey: "landing.bundleCare",
+    items: [
+      { slug: "medicube-pdrn-collagen-gua-sha-neck-wrinkle-cream", quantity: 1 },
+      { slug: "medicube-kojic-acid-turmeric-vita-capsule-cream", quantity: 1 },
+      { slug: "medicube-deep-vita-a-retinol-serum", quantity: 1 },
+      { slug: "medicube-collagen-night-wrapping-mask", quantity: 1 },
+      { slug: "medicube-zero-pore-blackhead-mud-mask", quantity: 1 },
+    ],
+  },
+];
+
+/**
+ * Resolve a bundle to order lines, or null when it cannot be sold whole:
+ * a missing product, or a default variant short of the required quantity,
+ * hides the bundle instead of selling a partial one.
+ */
+export function bundleLines(
+  bundle: LandingBundle,
+  products: CatalogueProduct[],
+): LandingLine[] | null {
+  const lines: LandingLine[] = [];
+  for (const item of bundle.items) {
+    const product = products.find((p) => p.slug === item.slug);
+    const variant = product ? defaultVariant(product) : null;
+    if (!product || !variant || variant.stock < item.quantity) return null;
+    lines.push({ productId: product.id, variantId: variant.id, quantity: item.quantity });
+  }
+  return lines;
+}
+
+type FbqWindow = Window & {
+  fbq?: (event: string, name: string, params: Record<string, unknown>) => void;
+};
+
+/**
+ * Meta Pixel Purchase after a successful landing order, mirroring the
+ * product-page form. Typed instead of `as any` so the landing code adds no
+ * new lint errors.
+ */
+export function trackLandingPurchase(value: number): void {
+  if (typeof window === "undefined") return;
+  (window as FbqWindow).fbq?.("track", "Purchase", { value, currency: "DZD" });
+}
