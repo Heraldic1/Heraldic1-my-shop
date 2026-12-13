@@ -471,6 +471,68 @@
   width: 100%;
 }
 
+/* Landing page — gold calls to action and cash-on-delivery badges. The gold
+   is the campaign page's one loud colour; dark text keeps it readable. */
+.landing-gold-btn {
+  background: #c9a227;
+  color: #1f1602;
+}
+.landing-gold-btn:hover:not(:disabled) {
+  background: #b08d1f;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.landing-cod-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  background: #c9a227;
+  color: #1f1602;
+  font-size: 11px;
+  font-weight: 700;
+}
+.landing-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-size: 11px;
+  font-weight: 600;
+}
+/* Phone order bar, stacked above the fixed bottom tab bar (~58px + safe area). */
+.landing-sticky-cta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+.landing-wa-float {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-full);
+  background: #1faa55;
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+@media (min-width: 640px) {
+  .landing-wa-float {
+    bottom: 24px;
+  }
+}
+
 /* Chips */
 .chip {
   display: inline-flex;
