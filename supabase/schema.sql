@@ -1509,17 +1509,27 @@ stable
 security definer
 set search_path = ''
 as $$
+  -- Half price from 15000 DZD until the free threshold; the same rule as
+  -- HALF_SHIPPING_FROM in src/lib/delivery.ts. The two must move together.
+  with base as (
+    select case
+      when p_method = 'stopdesk' then
+        (select dz.stopdesk_fee from public.delivery_zones dz where dz.wilaya = p_wilaya and dz.is_active)
+      else coalesce(
+        (select dz.fee from public.delivery_zones dz where dz.wilaya = p_wilaya and dz.is_active),
+        s.delivery_fee_flat
+      )
+    end as fee,
+    s.free_shipping_threshold as threshold
+    from public.store_settings s
+    where s.id = 1
+  )
   select case
-    when s.free_shipping_threshold > 0 and p_subtotal >= s.free_shipping_threshold then 0
-    when p_method = 'stopdesk' then
-      (select dz.stopdesk_fee from public.delivery_zones dz where dz.wilaya = p_wilaya and dz.is_active)
-    else coalesce(
-      (select dz.fee from public.delivery_zones dz where dz.wilaya = p_wilaya and dz.is_active),
-      s.delivery_fee_flat
-    )
+    when threshold > 0 and p_subtotal >= threshold then 0
+    when p_subtotal >= 15000 then round(coalesce(fee, 0) / 2.0)::int
+    else fee
   end
-  from public.store_settings s
-  where s.id = 1;
+  from base;
 $$;
 
 create or replace function public.recalculate_for_order(p_order_id uuid)
