@@ -12,6 +12,7 @@ import {
   type ResolvedLandingLine,
 } from "@/lib/landing";
 import { useStoreSettings, type CatalogueProduct } from "@/lib/queries";
+import { HALF_SHIPPING_FROM } from "@/lib/delivery";
 
 /**
  * Ready-made bundles that reach the free-delivery threshold.
@@ -77,6 +78,7 @@ function BundleCard({
   const { t, locale } = useI18n();
   const total = linesSubtotal(items);
   const freeDelivery = threshold > 0 && total >= threshold;
+  const halfDelivery = !freeDelivery && total >= HALF_SHIPPING_FROM;
 
   return (
     <article className="flex flex-col rounded-[16px] border border-outline bg-surface p-5">
@@ -109,6 +111,12 @@ function BundleCard({
         <span className="landing-cod-badge mt-3 self-start">
           <Truck size={13} aria-hidden="true" />
           {t("landing.bundleFree")}
+        </span>
+      )}
+      {halfDelivery && (
+        <span className="landing-cod-badge mt-3 self-start">
+          <Truck size={13} aria-hidden="true" />
+          {t("landing.bundleHalf")}
         </span>
       )}
 
