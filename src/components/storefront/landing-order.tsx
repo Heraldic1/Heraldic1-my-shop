@@ -11,7 +11,7 @@ import {
   toCustomer,
   type CheckoutForm,
 } from "@/lib/checkout-form";
-import { pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
+import { HALF_SHIPPING_FROM, pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
 import { useI18n } from "@/lib/i18n-context";
 import {
   formatLandingPrice,
@@ -121,7 +121,15 @@ export function LandingOrder({
         wilaya={form.wilaya}
         homeFee={homeFee}
         // Free delivery covers pickup too, so both options show the same 0.
-        pickupFee={pickup === null ? null : delivery.source === "free" ? 0 : pickup}
+        pickupFee={
+          pickup === null
+            ? null
+            : delivery.source === "free"
+              ? 0
+              : delivery.source === "half"
+                ? Math.round(pickup / 2)
+                : pickup
+        }
         method={form.delivery_method}
         officeId={form.stopdesk_id}
         formatFee={(fee) =>
@@ -170,7 +178,7 @@ function LandingTotals({
 }: {
   subtotal: number;
   wilaya: string | null;
-  delivery: { fee: number; source: "zone" | "flat" | "free" };
+  delivery: { fee: number; source: "zone" | "flat" | "half" | "free" };
   threshold: number;
 }) {
   const { t, locale } = useI18n();
@@ -196,13 +204,22 @@ function LandingTotals({
             ? t("cart.deliveryCalculated")
             : delivery.source === "free"
               ? t("landing.freeLabel")
-              : feeText(delivery.fee),
+              : delivery.source === "half"
+                ? `${feeText(delivery.fee)} (${t("landing.halfLabel")})`
+                : feeText(delivery.fee),
         )}
         {row(t("common.total"), feeText(subtotal + (wilaya ? delivery.fee : 0)), true)}
       </dl>
-      {threshold > 0 && subtotal < threshold && (
+      {threshold > 0 && subtotal >= HALF_SHIPPING_FROM && subtotal < threshold && (
         <p className="text-center text-sm font-semibold text-primary">
           {t("landing.freeShippingHint", { remaining: feeText(threshold - subtotal) })}
+        </p>
+      )}
+      {threshold > 0 && subtotal < HALF_SHIPPING_FROM && (
+        <p className="text-center text-sm font-semibold text-primary">
+          {t("landing.halfShippingHint", {
+            remaining: feeText(HALF_SHIPPING_FROM - subtotal),
+          })}
         </p>
       )}
     </>
