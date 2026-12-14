@@ -5,6 +5,7 @@ import { useCart, type CartItem } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
 import { useStoreSettings } from "@/lib/queries";
+import { HALF_SHIPPING_FROM } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/feedback";
 
@@ -117,6 +118,8 @@ function ShippingBar({ subtotal, threshold }: { subtotal: number; threshold: num
 
   const remaining = Math.max(0, threshold - subtotal);
   const progress = Math.min(100, Math.round((subtotal / threshold) * 100));
+  const halfReached = subtotal >= HALF_SHIPPING_FROM && remaining > 0;
+  const halfRemaining = Math.max(0, HALF_SHIPPING_FROM - subtotal);
 
   return (
     <div className="cart-ship">
@@ -127,8 +130,18 @@ function ShippingBar({ subtotal, threshold }: { subtotal: number; threshold: num
                 the figure needs `dir="ltr"` so it does not reorder inside Arabic,
                 and it needs to stay bold. All three locales happen to read
                 verb, amount, rest, so the seam holds. */}
-            {t("cart.freeShippingAdd")} <b dir="ltr">{formatDzd(remaining, locale)}</b>{" "}
-            {t("cart.freeShippingRemaining")}
+            {halfReached ? (
+              <>
+                <b>{t("cart.gotHalfShipping")}</b> {t("cart.freeShippingAdd")}{" "}
+                <b dir="ltr">{formatDzd(remaining, locale)}</b>{" "}
+                {t("cart.freeShippingRemaining")}
+              </>
+            ) : (
+              <>
+                {t("cart.freeShippingAdd")} <b dir="ltr">{formatDzd(halfRemaining, locale)}</b>{" "}
+                {t("cart.halfShippingRemaining")}
+              </>
+            )}
           </>
         ) : (
           <b>{t("cart.gotFreeShipping")}</b>
