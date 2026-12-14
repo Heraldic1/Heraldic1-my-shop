@@ -29,4 +29,14 @@ describe("resolveDelivery", () => {
     expect(pickupFee(zones, "Alger")).toBe(400);
     expect(pickupFee(zones, "Oran")).toBeNull();
   });
+
+  it("halves the fee from 15000 until the free threshold", () => {
+    const tiered = { delivery_fee_flat: 600, free_shipping_threshold: 20000 } as StoreSettings;
+    expect(resolveDelivery(tiered, zones, "Alger", 14999).fee).toBe(650);
+    expect(resolveDelivery(tiered, zones, "Alger", 15000).fee).toBe(325);
+    expect(resolveDelivery(tiered, zones, "Alger", 15000, "stopdesk").fee).toBe(200);
+    expect(resolveDelivery(tiered, zones, "Blida", 19999).fee).toBe(300);
+    expect(resolveDelivery(tiered, zones, "Alger", 20000).fee).toBe(0);
+    expect(resolveDelivery(tiered, zones, "Alger", 15000).source).toBe("half");
+  });
 });
