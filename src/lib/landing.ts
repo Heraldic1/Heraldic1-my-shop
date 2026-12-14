@@ -40,6 +40,21 @@ export function firstSentence(text: string | null | undefined): string {
   return sentence.length > 160 ? `${sentence.slice(0, 160).trimEnd()}…` : sentence;
 }
 
+/**
+ * The product the traffic ad shows. Ad visitors arrive looking for this one,
+  * so the landing page puts it first — and the order form starts from it —
+   * instead of leaving them to hunt through the catalogue order for the product
+    * they just clicked on.
+     */
+export const FEATURED_LANDING_SLUG = "medicube-pdrn-pink-collagen-bubble-serum";
+
+/** Featured product first, the rest in catalogue order; unchanged without it. */
+export function orderLandingProducts(products: CatalogueProduct[]): CatalogueProduct[] {
+  const featured = products.find((p) => p.slug === FEATURED_LANDING_SLUG);
+    if (!featured) return products;
+    return [featured, ...products.filter((p) => p !== featured)];
+}
+
 /** The variant a landing order starts from: first in stock, else the first. */
 export function defaultVariant(product: CatalogueProduct): CatalogueVariant | null {
   const variants = sortVariants(product.product_variants);
