@@ -144,45 +144,71 @@ export function linesSubtotal(resolved: ResolvedLandingLine[]): number {
 }
 
 /**
- * Ready-made bundles that reach the free-delivery threshold. Defined by
- * slug and quantity only — prices, stock and totals are resolved live from
- * the catalogue, so a price change can never leave a stale bundle total on
- * the page.
+ * Ready-made bundles that reach the half-price or free-delivery tiers.
+ * Defined by slug and quantity only — prices, stock and totals are resolved
+ * live from the catalogue, so a price change can never leave a stale bundle
+ * total on the page.
  */
 export type LandingBundle = {
-  id: "cheapest" | "stocked" | "care";
-  nameKey: "landing.bundleCheapest" | "landing.bundleStocked" | "landing.bundleCare";
+  id: "free-stocked" | "free-enzo" | "free-care" | "half-stocked" | "half-care";
+  nameKey:
+    | "landing.bundleStocked"
+    | "landing.bundleEnzo"
+    | "landing.bundleCare"
+    | "landing.bundleHalfStocked"
+    | "landing.bundleHalfCare";
   items: { slug: string; quantity: number }[];
 };
 
 export const LANDING_BUNDLES: LandingBundle[] = [
   {
-    id: "cheapest",
-    nameKey: "landing.bundleCheapest",
-    items: [
-      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 1 },
-      { slug: "medicube-deep-vita-a-retinol-serum", quantity: 1 },
-      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
-      { slug: "medicube-collagen-night-wrapping-mask", quantity: 1 },
-    ],
-  },
-  {
-    id: "stocked",
+    // 20790 DZD at current prices: free delivery, all high-stock items.
+    id: "free-stocked",
     nameKey: "landing.bundleStocked",
     items: [
-      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 2 },
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 3 },
+      { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 1 },
       { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
     ],
   },
   {
-    id: "care",
+    // 21200 DZD: four combs alone clear the free threshold.
+    id: "free-enzo",
+    nameKey: "landing.bundleEnzo",
+    items: [{ slug: "enzo-keratin-massage-comb-en-4004", quantity: 4 }],
+  },
+  {
+    // 20620 DZD: free delivery with the full care mix.
+    id: "free-care",
     nameKey: "landing.bundleCare",
     items: [
-      { slug: "medicube-pdrn-collagen-gua-sha-neck-wrinkle-cream", quantity: 1 },
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 2 },
+      { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 1 },
       { slug: "medicube-kojic-acid-turmeric-vita-capsule-cream", quantity: 1 },
       { slug: "medicube-deep-vita-a-retinol-serum", quantity: 1 },
-      { slug: "medicube-collagen-night-wrapping-mask", quantity: 1 },
-      { slug: "medicube-zero-pore-blackhead-mud-mask", quantity: 1 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
+    ],
+  },
+  {
+    // 15490 DZD: half-price delivery tier, all high-stock items.
+    id: "half-stocked",
+    nameKey: "landing.bundleHalfStocked",
+    items: [
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 2 },
+      { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 1 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
+    ],
+  },
+  {
+    // 15320 DZD: half-price delivery tier with the care mix.
+    id: "half-care",
+    nameKey: "landing.bundleHalfCare",
+    items: [
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 1 },
+      { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 1 },
+      { slug: "medicube-kojic-acid-turmeric-vita-capsule-cream", quantity: 1 },
+      { slug: "medicube-deep-vita-a-retinol-serum", quantity: 1 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
     ],
   },
 ];
