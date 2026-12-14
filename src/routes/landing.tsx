@@ -20,6 +20,7 @@ import { translate } from "@/lib/i18n";
 import {
   defaultVariant,
   mergeLine,
+  orderLandingProducts,
   removeLine,
   resolveLines,
   setLineQuantity,
@@ -83,13 +84,17 @@ function LandingPage() {
     enabled: total > (first.data?.products.length ?? 0),
   });
 
-  const products = [...(first.data?.products ?? []), ...(second.data?.products ?? [])].filter(
-    (product) => totalStock(product) > 0,
-  );
+  // Featured (ad) product first: the first card is what the visitor clicked,
+    // and the order form below starts from it too.
+  const products = orderLandingProducts(
+    [...(first.data?.products ?? []), ...(second.data?.products ?? [])].filter(
+      (product) => totalStock(product) > 0,
+    ),
+      );
 
   // Order lines, lifted here so product cards, bundle cards and the order
   // form all edit the same order. Null means "not touched yet": the form
-  // then starts from the first product, like a product page would.
+  // then starts from the featured product, like a product page would.
   const [lines, setLines] = useState<LandingLine[] | null>(null);
   const seed: LandingLine[] = (() => {
     const first = products[0];
