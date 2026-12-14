@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  FEATURED_LANDING_SLUG,
   LANDING_BUNDLES,
   bundleLines,
   defaultVariant,
@@ -8,6 +9,7 @@ import {
   isLowStock,
   linesSubtotal,
   mergeLine,
+  orderLandingProducts,
   removeLine,
   resolveLines,
   setLineQuantity,
@@ -87,6 +89,29 @@ describe("firstSentence", () => {
   });
 });
 
+describe("orderLandingProducts", () => {
+  it("puts the featured ad product first and keeps the rest in order", () => {
+    const neck = product(
+      [variant({ id: "a" })],
+      "medicube-pdrn-collagen-gua-sha-neck-wrinkle-cream",
+      "neck",
+    );
+    const bubble = product([variant({ id: "b" })], FEATURED_LANDING_SLUG, "bubble");
+    const sun = product([variant({ id: "c" })], "medicube-zero-pore-moisture-sun-serum", "sun");
+    expect(orderLandingProducts([neck, bubble, sun]).map((p) => p.id)).toEqual([
+      "bubble",
+      "neck",
+      "sun",
+    ]);
+  });
+
+  it("leaves the order untouched when the featured product is absent", () => {
+    const neck = product([variant({ id: "a" })], "some-cream", "neck");
+    const sun = product([variant({ id: "c" })], "some-serum", "sun");
+    expect(orderLandingProducts([neck, sun])).toEqual([neck, sun]);
+  });
+});
+
 describe("defaultVariant", () => {
   it("picks the first variant with stock", () => {
     const soldOut = variant({ id: "a", stock: 0, sort_order: 0 });
@@ -156,24 +181,29 @@ describe("bundles", () => {
       "medicube-collagen-night-wrapping-mask",
       "mask",
     ),
+    product(
+      [variant({ id: "bubble-v", price: 2790, stock })],
+      "medicube-pdrn-pink-collagen-bubble-serum",
+      "bubble",
+    ),
   ];
-  const cheapest = LANDING_BUNDLES.find((b) => b.id === "cheapest")!;
+  const halfStocked = LANDING_BUNDLES.find((b) => b.id === "half-stocked")!;
 
   it("resolves to lines priced from the catalogue", () => {
-    const lines = bundleLines(cheapest, catalogue());
+    const lines = bundleLines(halfStocked, catalogue());
     expect(lines).not.toBeNull();
-    expect(linesSubtotal(resolveLines(lines!, catalogue()))).toBe(12030);
+    expect(linesSubtotal(resolveLines(lines!, catalogue()))).toBe(15490);
   });
 
   it("returns null when a bundle product is missing", () => {
-    const withoutMask = catalogue().filter((p) => p.id !== "mask");
-    expect(bundleLines(cheapest, withoutMask)).toBeNull();
+    const withoutBubble = catalogue().filter((p) => p.id !== "bubble");
+    expect(bundleLines(halfStocked, withoutBubble)).toBeNull();
   });
 
   it("returns null when stock cannot cover the required quantity", () => {
-    const stocked = LANDING_BUNDLES.find((b) => b.id === "stocked")!;
-    // The stocked bundle needs two ENZO combs; one in stock is not enough.
-    expect(bundleLines(stocked, catalogue(1))).toBeNull();
-    expect(bundleLines(stocked, catalogue(2))).not.toBeNull();
+    const freeStocked = LANDING_BUNDLES.find((b) => b.id === "free-stocked")!;
+    // The free-stocked bundle needs three ENZO combs; two in stock is not enough.
+    expect(bundleLines(freeStocked, catalogue(2))).toBeNull();
+    expect(bundleLines(freeStocked, catalogue(3))).not.toBeNull();
   });
 });
