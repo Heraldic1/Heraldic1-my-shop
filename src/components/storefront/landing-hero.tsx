@@ -2,6 +2,7 @@ import { Banknote, Eye, Headphones, Truck } from "lucide-react";
 import { MarqueeBar } from "@/components/storefront/announcement-bar";
 import { useI18n } from "@/lib/i18n-context";
 import { formatLandingPrice } from "@/lib/landing";
+import { HALF_SHIPPING_FROM } from "@/lib/delivery";
 import type { StoreSettings } from "@/lib/queries";
 
 /**
@@ -57,6 +58,14 @@ export function LandingHero({ settings }: { settings: StoreSettings | null }) {
           {threshold > 0 && (
             <p className="mt-5 text-sm font-semibold text-primary">
               {t("landing.freeShipping", { threshold: formatLandingPrice(threshold, locale) })}
+            </p>
+          )}
+          {threshold > 0 && (
+            <p className="mt-1 text-sm font-semibold text-primary">
+              {t("landing.halfShipping", {
+                from: formatLandingPrice(HALF_SHIPPING_FROM, locale),
+                to: formatLandingPrice(threshold - 1, locale),
+              })}
             </p>
           )}
         </div>
