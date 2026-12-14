@@ -129,7 +129,15 @@ function CheckoutPage() {
               wilaya={form.wilaya}
               homeFee={homeFee}
               // Free delivery covers pickup too, so both options show the same 0.
-              pickupFee={pickup === null ? null : delivery.source === "free" ? 0 : pickup}
+              pickupFee={
+                pickup === null
+                  ? null
+                  : delivery.source === "free"
+                    ? 0
+                    : delivery.source === "half"
+                      ? Math.round(pickup / 2)
+                      : pickup
+              }
               method={form.delivery_method}
               officeId={form.stopdesk_id}
               onChange={({ method, officeId, officeName }) =>
