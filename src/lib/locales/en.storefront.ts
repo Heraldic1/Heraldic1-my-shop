@@ -106,6 +106,8 @@ export const enStorefront = {
   "cart.itemMany": "{count} items",
   "cart.freeShippingAdd": "Add",
   "cart.freeShippingRemaining": "for free delivery",
+  "cart.halfShippingRemaining": "for half-price delivery",
+  "cart.gotHalfShipping": "Half-price delivery −50% applied.",
   "cart.gotFreeShipping": "You get free delivery",
   "cart.freeShippingProgress": "Progress towards free delivery",
   "nav.language": "Language",
