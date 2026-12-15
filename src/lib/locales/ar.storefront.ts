@@ -103,6 +103,8 @@ export const arStorefront = {
   "cart.itemMany": "{count} منتجات",
   "cart.freeShippingAdd": "أضف",
   "cart.freeShippingRemaining": "للحصول على توصيل مجاني",
+  "cart.halfShippingRemaining": "للحصول على توصيل بنص الثمن",
+  "cart.gotHalfShipping": "التوصيل بنص الثمن −50% مطبق.",
   "cart.gotFreeShipping": "تحصل على توصيل مجاني",
   "cart.freeShippingProgress": "التقدم نحو التوصيل المجاني",
   "nav.language": "اللغة",
