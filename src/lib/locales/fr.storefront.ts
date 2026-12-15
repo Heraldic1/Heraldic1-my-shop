@@ -107,6 +107,8 @@ export const frStorefront = {
   "cart.itemMany": "{count} articles",
   "cart.freeShippingAdd": "Ajoutez",
   "cart.freeShippingRemaining": "pour la livraison gratuite",
+  "cart.halfShippingRemaining": "pour la livraison moitié prix",
+  "cart.gotHalfShipping": "Livraison moitié prix −50% appliquée.",
   "cart.gotFreeShipping": "Vous bénéficiez de la livraison gratuite",
   "cart.freeShippingProgress": "Progression vers la livraison gratuite",
   "nav.language": "Langue",
