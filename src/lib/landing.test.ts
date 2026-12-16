@@ -200,6 +200,26 @@ describe("bundles", () => {
     expect(bundleLines(halfStocked, withoutBubble)).toBeNull();
   });
 
+  it("resolves the high-stock duo bundles to their tier totals", () => {
+    const freeDuo = LANDING_BUNDLES.find((b) => b.id === "free-duo")!;
+    const halfDuo = LANDING_BUNDLES.find((b) => b.id === "half-duo")!;
+    // 2×5300 + 2×2790 + 2×2100 = 20380 (free tier); 5300 + 2×2790 + 2×2100 = 15080 (half tier).
+    expect(linesSubtotal(resolveLines(bundleLines(freeDuo, catalogue())!, catalogue()))).toBe(
+      20380,
+    );
+    expect(linesSubtotal(resolveLines(bundleLines(halfDuo, catalogue())!, catalogue()))).toBe(
+      15080,
+    );
+  });
+
+  it("keeps the duo bundles sellable without the two-piece care products", () => {
+    const withoutCare = catalogue().filter((p) => p.id !== "ret" && p.id !== "mask");
+    const freeDuo = LANDING_BUNDLES.find((b) => b.id === "free-duo")!;
+    const halfDuo = LANDING_BUNDLES.find((b) => b.id === "half-duo")!;
+    expect(bundleLines(freeDuo, withoutCare)).not.toBeNull();
+    expect(bundleLines(halfDuo, withoutCare)).not.toBeNull();
+  });
+
   it("returns null when stock cannot cover the required quantity", () => {
     const freeStocked = LANDING_BUNDLES.find((b) => b.id === "free-stocked")!;
     // The free-stocked bundle needs three ENZO combs; two in stock is not enough.
