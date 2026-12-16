@@ -160,7 +160,7 @@ export type LandingBundle = {
 
 export const LANDING_BUNDLES: LandingBundle[] = [
   {
-    // 22790 DZD: free delivery, all high-stock items.
+    // 23740 DZD at 2026-12-16 prices: free delivery, all high-stock items.
     id: "free-stocked",
     nameKey: "landing.bundleStocked",
     items: [
@@ -176,7 +176,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     items: [{ slug: "enzo-keratin-massage-comb-en-4004", quantity: 4 }],
   },
   {
-    // 25080 DZD: free delivery with the full care mix.
+    // 26030 DZD at 2026-12-16 prices: free delivery with the full care mix.
     id: "free-care",
     nameKey: "landing.bundleCare",
     items: [
@@ -188,7 +188,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 17490 DZD: half-price tier, all high-stock items.
+    // 18440 DZD at 2026-12-16 prices: half-price tier, all high-stock items.
     id: "half-stocked",
     nameKey: "landing.bundleHalfStocked",
     items: [
@@ -198,7 +198,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 20730 DZD: care mix with Gua Sha clears the free threshold.
+    // 21680 DZD at 2026-12-16 prices: care mix with Gua Sha clears the free threshold.
     id: "free-care-light",
     nameKey: "landing.bundleCareLight",
     items: [
@@ -210,7 +210,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 24380 DZD: free tier from high-stock items only.
+    // 26280 DZD at 2026-12-16 prices: free tier from high-stock items only.
     id: "free-duo",
     nameKey: "landing.bundleFreeDuo",
     items: [
@@ -220,7 +220,8 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 19080 DZD: cheapest half-price entry, high-stock items only.
+    // 20980 DZD at 2026-12-16 prices: clears the free threshold; high-stock items only.
+    // Bundle names carry no delivery-tier promise: the badge is computed from the live total.
     id: "half-duo",
     nameKey: "landing.bundleHalfDuo",
     items: [
