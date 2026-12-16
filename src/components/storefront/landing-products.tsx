@@ -34,8 +34,8 @@ export function LandingProducts({
       </div>
 
       <div className="product-grid">
-        {available.map((product) => (
-          <LandingCard key={product.id} product={product} onSelect={onSelect} />
+        {available.map((product, index) => (
+          <LandingCard key={product.id} product={product} onSelect={onSelect} first={index === 0} />
         ))}
       </div>
     </section>
@@ -45,9 +45,11 @@ export function LandingProducts({
 function LandingCard({
   product,
   onSelect,
+  first,
 }: {
   product: CatalogueProduct;
   onSelect: (product: CatalogueProduct) => void;
+  first: boolean;
 }) {
   const { t, locale } = useI18n();
   const image = productImage(product);
@@ -66,7 +68,10 @@ function LandingCard({
           <img
             src={image}
             alt={name}
-            loading="lazy"
+            // The first card is the ad product the visitor clicked: load it
+            // immediately instead of waiting for scroll, like the home hero.
+            loading={first ? "eager" : "lazy"}
+            fetchPriority={first ? "high" : "auto"}
             decoding="async"
             className="size-full object-cover"
           />
