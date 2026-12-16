@@ -26,7 +26,12 @@ import {
   setLineQuantity,
   type LandingLine,
 } from "@/lib/landing";
-import { totalStock, type CatalogueProduct, type CatalogueVariant } from "@/lib/queries";
+import {
+  productImage,
+  totalStock,
+  type CatalogueProduct,
+  type CatalogueVariant,
+} from "@/lib/queries";
 
 /**
  * Multi-product cash-on-delivery landing page for ad traffic.
@@ -49,12 +54,20 @@ export const Route = createFileRoute("/landing")({
       .catch(() => null);
     // The catalogue pages at twelve; a landing page must show every in-stock
     // product, so page two is prefetched whenever the total spills over.
+    let second = null;
     if (first && first.total > first.products.length) {
-      await context.queryClient
+      second = await context.queryClient
         .ensureQueryData(cataloguePageQuery(LANDING_FILTERS, 2))
         .catch(() => null);
     }
-    return { settings };
+    // The featured (ad) product's photo is the first thing a visitor looks
+    // for; returning it lets the head preload it with the HTML.
+    const featured = orderLandingProducts(
+      [...(first?.products ?? []), ...(second?.products ?? [])].filter(
+        (product) => totalStock(product) > 0,
+      ),
+    )[0];
+    return { settings, featuredImage: featured ? productImage(featured) : null };
   },
   head: ({ loaderData, match }) => {
     const locale = match.context.locale;
@@ -69,6 +82,16 @@ export const Route = createFileRoute("/landing")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
       ],
+      links: loaderData?.featuredImage
+        ? [
+            {
+              rel: "preload",
+              as: "image",
+              href: loaderData.featuredImage,
+              fetchPriority: "high" as const,
+            },
+          ]
+        : [],
     };
   },
   component: LandingPage,
@@ -85,12 +108,12 @@ function LandingPage() {
   });
 
   // Featured (ad) product first: the first card is what the visitor clicked,
-    // and the order form below starts from it too.
+  // and the order form below starts from it too.
   const products = orderLandingProducts(
     [...(first.data?.products ?? []), ...(second.data?.products ?? [])].filter(
       (product) => totalStock(product) > 0,
     ),
-      );
+  );
 
   // Order lines, lifted here so product cards, bundle cards and the order
   // form all edit the same order. Null means "not touched yet": the form
