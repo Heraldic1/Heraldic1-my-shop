@@ -43,6 +43,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
     ],
     links: [
+      // Ad traffic lands in Facebook's in-app browser on mobile data: warm
+      // the connections the first screen needs (Pixel script, Supabase data
+      // and product images) while the HTML is still arriving.
+      { rel: "preconnect", href: "https://connect.facebook.net" },
+      ...supabasePreconnects(),
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icon-192.png" },
@@ -69,6 +74,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: RouteError,
   notFoundComponent: NotFound,
 });
+
+function supabasePreconnects(): { rel: string; href: string; crossOrigin: "anonymous" }[] {
+  const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  if (!url) return [];
+  try {
+    return [{ rel: "preconnect", href: new URL(url).origin, crossOrigin: "anonymous" }];
+  } catch {
+    return [];
+  }
+}
 
 function fontPreloads(locale: "ar" | "fr" | "en"): string[] {
   return locale === "ar" ? [cairoArabic] : [outfitLatin, frauncesLatin];
