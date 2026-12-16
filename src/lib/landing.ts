@@ -2,13 +2,9 @@ import type { Locale } from "./i18n";
 import { sortVariants, type CatalogueProduct, type CatalogueVariant } from "./queries";
 
 /**
- * Landing-page helpers.
- *
- * The landing page is the traffic-campaign surface, and its owner requires
- * prices as one unspaced number ("2290 دج"), where the rest of the storefront
- * groups digits ("2,290 دج"). That single difference is why the landing page
- * renders its own totals instead of reusing QuickOrder as-is; everything else
- * (delivery fees, order placement) stays on the store's shared rules.
+ * Landing-page helpers. The owner requires prices as one unspaced number
+ * ("2290 دج"), so the landing renders its own totals instead of reusing
+ * QuickOrder as-is; delivery fees and ordering stay on the shared rules.
  */
 
 const UNIT: Record<Locale, string> = {
@@ -40,19 +36,14 @@ export function firstSentence(text: string | null | undefined): string {
   return sentence.length > 160 ? `${sentence.slice(0, 160).trimEnd()}…` : sentence;
 }
 
-/**
- * The product the traffic ad shows. Ad visitors arrive looking for this one,
-  * so the landing page puts it first — and the order form starts from it —
-   * instead of leaving them to hunt through the catalogue order for the product
-    * they just clicked on.
-     */
+/** The product the traffic ad shows: first on the page and in the form. */
 export const FEATURED_LANDING_SLUG = "medicube-pdrn-pink-collagen-bubble-serum";
 
 /** Featured product first, the rest in catalogue order; unchanged without it. */
 export function orderLandingProducts(products: CatalogueProduct[]): CatalogueProduct[] {
   const featured = products.find((p) => p.slug === FEATURED_LANDING_SLUG);
-    if (!featured) return products;
-    return [featured, ...products.filter((p) => p !== featured)];
+  if (!featured) return products;
+  return [featured, ...products.filter((p) => p !== featured)];
 }
 
 /** The variant a landing order starts from: first in stock, else the first. */
@@ -144,25 +135,32 @@ export function linesSubtotal(resolved: ResolvedLandingLine[]): number {
 }
 
 /**
- * Ready-made bundles that reach the half-price or free-delivery tiers.
- * Defined by slug and quantity only — prices, stock and totals are resolved
- * live from the catalogue, so a price change can never leave a stale bundle
- * total on the page.
+ * Ready-made bundles reaching the delivery tiers, by slug and quantity only;
+ * prices, stock and totals resolve live, so totals never go stale.
  */
 export type LandingBundle = {
-  id: "free-stocked" | "free-enzo" | "free-care" | "half-stocked" | "half-care";
+  id:
+    | "free-stocked"
+    | "free-enzo"
+    | "free-care"
+    | "free-duo"
+    | "half-stocked"
+    | "free-care-light"
+    | "half-duo";
   nameKey:
     | "landing.bundleStocked"
     | "landing.bundleEnzo"
     | "landing.bundleCare"
+    | "landing.bundleFreeDuo"
     | "landing.bundleHalfStocked"
-    | "landing.bundleHalfCare";
+    | "landing.bundleCareLight"
+    | "landing.bundleHalfDuo";
   items: { slug: string; quantity: number }[];
 };
 
 export const LANDING_BUNDLES: LandingBundle[] = [
   {
-    // 20790 DZD at current prices: free delivery, all high-stock items.
+    // 22790 DZD: free delivery, all high-stock items.
     id: "free-stocked",
     nameKey: "landing.bundleStocked",
     items: [
@@ -178,7 +176,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     items: [{ slug: "enzo-keratin-massage-comb-en-4004", quantity: 4 }],
   },
   {
-    // 20620 DZD: free delivery with the full care mix.
+    // 25080 DZD: free delivery with the full care mix.
     id: "free-care",
     nameKey: "landing.bundleCare",
     items: [
@@ -190,7 +188,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 15490 DZD: half-price delivery tier, all high-stock items.
+    // 17490 DZD: half-price tier, all high-stock items.
     id: "half-stocked",
     nameKey: "landing.bundleHalfStocked",
     items: [
@@ -200,15 +198,35 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 15320 DZD: half-price delivery tier with the care mix.
-    id: "half-care",
-    nameKey: "landing.bundleHalfCare",
+    // 20730 DZD: care mix with Gua Sha clears the free threshold.
+    id: "free-care-light",
+    nameKey: "landing.bundleCareLight",
     items: [
       { slug: "enzo-keratin-massage-comb-en-4004", quantity: 1 },
       { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 1 },
       { slug: "medicube-kojic-acid-turmeric-vita-capsule-cream", quantity: 1 },
-      { slug: "medicube-deep-vita-a-retinol-serum", quantity: 1 },
+      { slug: "medicube-pdrn-collagen-gua-sha-neck-wrinkle-cream", quantity: 1 },
       { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 1 },
+    ],
+  },
+  {
+    // 24380 DZD: free tier from high-stock items only.
+    id: "free-duo",
+    nameKey: "landing.bundleFreeDuo",
+    items: [
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 2 },
+      { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 2 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 2 },
+    ],
+  },
+  {
+    // 19080 DZD: cheapest half-price entry, high-stock items only.
+    id: "half-duo",
+    nameKey: "landing.bundleHalfDuo",
+    items: [
+      { slug: "enzo-keratin-massage-comb-en-4004", quantity: 1 },
+      { slug: "medicube-pdrn-pink-collagen-bubble-serum", quantity: 2 },
+      { slug: "medicube-zero-pore-moisture-sun-serum", quantity: 2 },
     ],
   },
 ];
