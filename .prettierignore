@@ -12,4 +12,4 @@ package-lock.json
 LICENSE
 src/routeTree.gen.ts
 src/integrations/supabase/types.ts
-docs/DESIGN_SYSTEM.html
+docs/DESIGN_SYSTEM.htmlsrc/components/pinui/

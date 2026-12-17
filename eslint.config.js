@@ -14,6 +14,7 @@ export default tseslint.config(
     // break the sync, and the 250-line rule is ours, not theirs.
     ignores: [
       "dist",
+      "src/components/pinui/**",
       ".output",
       ".vinxi",
       ".vercel",

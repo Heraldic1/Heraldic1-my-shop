@@ -1,0 +1,25 @@
+.theme-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+/* Transparent scene: the shop stays visible while the drops fall on it. */
+.theme-rain .pts {
+  background: transparent;
+}
+
+/* The puddles use the shop's own page colours (see --bg in styles.css). */
+.theme-rain .pts[data-theme="light"],
+.theme-rain .pts [data-theme="light"] {
+  --pts-bg: #f2e8da;
+}
+
+.theme-rain .pts[data-theme="dark"],
+.theme-rain .pts [data-theme="dark"] {
+  --pts-bg: #16110c;
+}
+
+.theme-rain .pts__stage {
+  visibility: hidden;
+}
