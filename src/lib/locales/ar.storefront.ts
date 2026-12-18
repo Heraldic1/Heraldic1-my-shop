@@ -173,6 +173,8 @@ export const arStorefront = {
   "home.trust.returns.body": "إن لم يعجبك المنتج يمكنك إرجاعه خلال المدة المحددة.",
   "home.trust.support.title": "دعم بالهاتف",
   "home.trust.support.body": "نجيب على أسئلتك قبل الطلب وبعده.",
+  "announcement.offer.half": "التوصيل بنص الثمن لأي طلبية بين 15000 و19999 دج",
+  "announcement.offer.free": "التوصيل مجاني لأي طلبية فوق 20000 دج",
   "home.categories": "تسوق حسب الفئة",
   "home.featured": "منتجات مميزة",
   "home.newArrivals": "وصل حديثاً",
