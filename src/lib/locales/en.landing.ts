@@ -56,6 +56,16 @@ export const enLanding = {
     "Fill in the form and press “Confirm order” to get a tracking number. We may call you to confirm before dispatch.",
   "landing.stickyCta": "Order now — cash on delivery",
   "landing.whatsappLabel": "Chat on WhatsApp",
+  "landing.whatsappOrder": "Order on WhatsApp — cash on delivery",
+  "landing.whatsappOrderIntro": "Hello, I would like to order:",
+  "landing.whatsappOrderDeliveryPending": "Delivery: calculated by wilaya",
+  "landing.whatsappOrderCod": "Cash on delivery.",
+  "landing.faq5q": "Are the products original?",
+  "landing.faq5a":
+    "The Medicube products are original, and the ENZO Keratin comb is model EN-4004, which you can verify with the QR code on the box. You can also inspect the product on delivery before paying.",
+  "landing.faq6q": "How long does delivery take?",
+  "landing.faq6a":
+    "Delivery time varies by wilaya. We call you to confirm the order before dispatch and tell you the approximate time for your wilaya; you can also ask us on WhatsApp before ordering.",
   "landing.bundlesTitle": "Ready bundles — free or half-price delivery",
   "landing.bundlesSub": "Ready-made bundles of in-stock products, cash on delivery.",
   "landing.bundleStocked": "Well-stocked bundle",
