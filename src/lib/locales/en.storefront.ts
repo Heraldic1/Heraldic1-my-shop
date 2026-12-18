@@ -177,6 +177,8 @@ export const enStorefront = {
   "home.trust.returns.body": "If a product is not right, send it back within the window.",
   "home.trust.support.title": "Phone support",
   "home.trust.support.body": "We answer before and after you order.",
+  "announcement.offer.half": "50% off delivery fees on orders between 15000 and 19999 DZD",
+  "announcement.offer.free": "Free delivery on all orders over 20000 DZD",
   "home.categories": "Shop by category",
   "home.featured": "Featured products",
   "home.newArrivals": "New arrivals",
