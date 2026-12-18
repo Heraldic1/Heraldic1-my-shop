@@ -1,5 +1,9 @@
-import { MessageCircle } from "lucide-react";
+import { Banknote, MessageCircle } from "lucide-react";
+import { isDemoShop } from "@/components/storefront/demo-banner";
+import { localized } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n-context";
+import type { ResolvedLandingLine } from "@/lib/landing";
+import { whatsappOrderText } from "@/lib/landing-whatsapp";
 import { waLink } from "@/lib/whatsapp";
 
 /**
@@ -43,6 +47,8 @@ export function LandingFaq() {
     { q: t("landing.faq2q"), a: t("landing.faq2a") },
     { q: t("landing.faq3q"), a: t("landing.faq3a") },
     { q: t("landing.faq4q"), a: t("landing.faq4a") },
+    { q: t("landing.faq5q"), a: t("landing.faq5a") },
+    { q: t("landing.faq6q"), a: t("landing.faq6a") },
   ];
 
   return (
@@ -75,6 +81,72 @@ export function LandingStickyCta() {
         {t("landing.stickyCta")}
       </a>
     </div>
+  );
+}
+
+/** Cash-on-delivery banner above the order form, plus the demo-shop note. */
+export function LandingCodBanner() {
+  const { t } = useI18n();
+  return (
+    <>
+      <p className="flex items-center gap-2 rounded-[12px] border border-tertiary/40 bg-tertiary/10 px-4 py-3 text-sm font-semibold">
+        <Banknote size={18} className="shrink-0 text-primary" aria-hidden="true" />
+        {t("landing.orderCodBanner")}
+      </p>
+      {isDemoShop && (
+        <p
+          role="note"
+          className="rounded-[10px] border border-tertiary/40 bg-tertiary/10 px-4 py-3 text-sm font-medium"
+        >
+          {t("demo.checkout")}
+        </p>
+      )}
+    </>
+  );
+}
+
+/**
+ * Second order path for buyers who will not fill a form: one tap opens
+ * WhatsApp with the exact basket and totals prefilled, so the conversation
+ * starts from the numbers the buyer saw. The form stays the primary action;
+ * this renders nothing when the shop has no usable WhatsApp number.
+ */
+export function LandingWhatsAppOrder({
+  whatsapp,
+  lines,
+  subtotal,
+  deliveryFee,
+}: {
+  whatsapp: string | null | undefined;
+  lines: ResolvedLandingLine[];
+  subtotal: number;
+  deliveryFee: number | null;
+}) {
+  const { t, locale } = useI18n();
+  if (lines.length === 0) return null;
+  const text = whatsappOrderText(
+    lines.map((l) => ({
+      name: localized(locale, l.product.name, l.product.name_fr),
+      quantity: l.quantity,
+      lineTotal: l.variant.price * l.quantity,
+    })),
+    { subtotal, deliveryFee },
+    {
+      intro: t("landing.whatsappOrderIntro"),
+      subtotal: t("cart.subtotal"),
+      delivery: t("cart.delivery"),
+      deliveryPending: t("landing.whatsappOrderDeliveryPending"),
+      total: t("common.total"),
+      cod: t("landing.whatsappOrderCod"),
+    },
+    locale,
+  );
+  const href = waLink(whatsapp, text);
+  if (!href) return null;
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="btn btn-secondary btn-lg btn-block">
+      {t("landing.whatsappOrder")}
+    </a>
   );
 }
 
