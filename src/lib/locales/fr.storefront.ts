@@ -180,6 +180,9 @@ export const frStorefront = {
   "home.trust.returns.body": "Un produit qui ne vous plaît pas peut être retourné.",
   "home.trust.support.title": "Assistance par téléphone",
   "home.trust.support.body": "Nous répondons avant et après votre commande.",
+  "announcement.offer.half":
+    "-50% sur les frais de livraison pour toute commande entre 15 000 et 19 999 DA",
+  "announcement.offer.free": "Livraison gratuite sur toutes les commandes de plus de 20 000 DA",
   "home.categories": "Acheter par catégorie",
   "home.featured": "Produits en vedette",
   "home.newArrivals": "Nouveautés",
