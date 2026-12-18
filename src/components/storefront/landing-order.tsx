@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { Banknote } from "lucide-react";
 import { AddressFields } from "@/components/storefront/checkout-panels";
 import { DeliveryChoice } from "@/components/storefront/delivery-choice";
-import { isDemoShop } from "@/components/storefront/demo-banner";
 import { QuickOrderPlaced } from "@/components/storefront/quick-order";
 import { LandingLines } from "@/components/storefront/landing-selected";
 import {
@@ -13,6 +11,7 @@ import {
 } from "@/lib/checkout-form";
 import { HALF_SHIPPING_FROM, pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
 import { useI18n } from "@/lib/i18n-context";
+import { LandingCodBanner, LandingWhatsAppOrder } from "@/components/storefront/landing-sections";
 import {
   formatLandingPrice,
   linesSubtotal,
@@ -120,16 +119,7 @@ export function LandingOrder({
       <DeliveryChoice
         wilaya={form.wilaya}
         homeFee={homeFee}
-        // Free delivery covers pickup too, so both options show the same 0.
-        pickupFee={
-          pickup === null
-            ? null
-            : delivery.source === "free"
-              ? 0
-              : delivery.source === "half"
-                ? Math.round(pickup / 2)
-                : pickup
-        }
+        pickupFee={pickupDisplayFee(pickup, delivery.source)}
         method={form.delivery_method}
         officeId={form.stopdesk_id}
         formatFee={(fee) =>
@@ -155,15 +145,43 @@ export function LandingOrder({
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        className="btn btn-lg landing-gold-btn btn-block"
-        disabled={submitting || lines.length === 0}
-      >
-        {submitting ? t("checkout.placing") : t("landing.confirmOrder")}
-      </button>
+      <LandingSubmitButton submitting={submitting} disabled={lines.length === 0} />
+      <LandingWhatsAppOrder
+        whatsapp={settings?.whatsapp}
+        lines={lines}
+        subtotal={subtotal}
+        deliveryFee={wilaya ? delivery.fee : null}
+      />
     </form>
   );
+}
+
+/** The form's one primary action: confirm the order, cash on delivery. */
+function LandingSubmitButton({ submitting, disabled }: { submitting: boolean; disabled: boolean }) {
+  const { t } = useI18n();
+  return (
+    <button
+      type="submit"
+      className="btn btn-lg landing-gold-btn btn-block"
+      disabled={submitting || disabled}
+    >
+      {submitting ? t("checkout.placing") : t("landing.confirmOrder")}
+    </button>
+  );
+}
+
+/**
+ * Pickup fee as displayed beside the home fee: free delivery covers pickup
+ * too (both options show 0), and the half-price tier halves the pickup fee.
+ */
+function pickupDisplayFee(
+  pickup: number | null,
+  source: "zone" | "flat" | "half" | "free",
+): number | null {
+  if (pickup === null) return null;
+  if (source === "free") return 0;
+  if (source === "half") return Math.round(pickup / 2);
+  return pickup;
 }
 
 /**
@@ -220,27 +238,6 @@ function LandingTotals({
           {t("landing.halfShippingHint", {
             remaining: feeText(HALF_SHIPPING_FROM - subtotal),
           })}
-        </p>
-      )}
-    </>
-  );
-}
-
-/** Cash-on-delivery banner above the form, plus the demo-shop note. */
-function LandingCodBanner() {
-  const { t } = useI18n();
-  return (
-    <>
-      <p className="flex items-center gap-2 rounded-[12px] border border-tertiary/40 bg-tertiary/10 px-4 py-3 text-sm font-semibold">
-        <Banknote size={18} className="shrink-0 text-primary" aria-hidden="true" />
-        {t("landing.orderCodBanner")}
-      </p>
-      {isDemoShop && (
-        <p
-          role="note"
-          className="rounded-[10px] border border-tertiary/40 bg-tertiary/10 px-4 py-3 text-sm font-medium"
-        >
-          {t("demo.checkout")}
         </p>
       )}
     </>
