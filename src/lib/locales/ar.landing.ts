@@ -59,6 +59,16 @@ export const arLanding = {
     "عمّر الاستمارة واضغط «أكد الطلب»، ويوصلك رقم تتبع. نقدرو نتصلو بيك للتأكيد قبل الإرسال.",
   "landing.stickyCta": "اطلب الآن — الدفع عند الاستلام",
   "landing.whatsappLabel": "تواصل بالواتساب",
+  "landing.whatsappOrder": "اطلب بالواتساب — الدفع عند الاستلام",
+  "landing.whatsappOrderIntro": "السلام، حبيت نطلب:",
+  "landing.whatsappOrderDeliveryPending": "التوصيل: يتحسب حسب الولاية",
+  "landing.whatsappOrderCod": "الدفع عند الاستلام.",
+  "landing.faq5q": "المنتجات أصلية؟",
+  "landing.faq5a":
+      "منتجات Medicube أصلية، ومشط ENZO Keratin موديل EN-4004 وتقدر تتحقق منو برمز QR على العلبة. وزيد تقدر تعاين المنتج عند الاستلام قبل ما تدفع.",
+  "landing.faq6q": "شحال يقعد التوصيل؟",
+  "landing.faq6a":
+      "مدة التوصيل تختلف حسب الولاية. نتصلو بيك لتأكيد الطلب قبل الإرسال ونقولو لك المدة التقريبية لولايتك، وتقدر تسقسينا بالواتساب قبل ما تطلب.",
   "landing.bundlesTitle": "حزم جاهزة — توصيل مجاني ولا بنص الثمن",
   "landing.bundlesSub": "حزم جاهزة من منتجات متوفرة دروك، والدفع عند الاستلام.",
   "landing.bundleStocked": "حزمة المخزون المرتاح",
