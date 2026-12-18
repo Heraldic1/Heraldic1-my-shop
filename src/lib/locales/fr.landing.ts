@@ -59,6 +59,16 @@ export const frLanding = {
     "Remplissez le formulaire et appuyez sur « Confirmer la commande » : vous recevrez un numéro de suivi. Nous pourrons vous appeler pour confirmer avant l'envoi.",
   "landing.stickyCta": "Commander — paiement à la livraison",
   "landing.whatsappLabel": "Contacter sur WhatsApp",
+  "landing.whatsappOrder": "Commander sur WhatsApp — paiement à la livraison",
+  "landing.whatsappOrderIntro": "Bonjour, je voudrais commander :",
+  "landing.whatsappOrderDeliveryPending": "Livraison : calculée selon la wilaya",
+  "landing.whatsappOrderCod": "Paiement à la livraison.",
+  "landing.faq5q": "Les produits sont-ils originaux ?",
+  "landing.faq5a":
+    "Les produits Medicube sont originaux, et le peigne ENZO Keratin est le modèle EN-4004, vérifiable par le code QR sur la boîte. Vous pouvez aussi inspecter le produit à la livraison avant de payer.",
+  "landing.faq6q": "Combien de temps prend la livraison ?",
+  "landing.faq6a":
+    "Le délai varie selon la wilaya. Nous vous appelons pour confirmer la commande avant l'envoi et vous indiquer le délai approximatif pour votre wilaya ; vous pouvez aussi nous demander sur WhatsApp avant de commander.",
   "landing.bundlesTitle": "Packs prêts — livraison gratuite ou moitié prix",
   "landing.bundlesSub": "Des packs prêts à commander, paiement à la livraison.",
   "landing.bundleStocked": "Pack stock confortable",
