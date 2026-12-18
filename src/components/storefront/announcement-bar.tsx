@@ -1,30 +1,106 @@
+import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n-context";
 import { useStoreSettings } from "@/lib/queries";
 
 /**
  * Shop-wide announcement line.
  *
  * Rendered above the header rather than inside it, so it is the first thing on the
- * page and does not push the header's own layout around. It reads from
- * `store_settings`, and shows nothing at all unless the owner has both written
- * something and switched it on: an empty bar is worse than no bar, and a shop that
- * has never opened the settings page must look untouched.
+ * page and does not push the header's own layout around. It shows only while the
+ * owner has the announcement switched on in `store_settings` with some text saved:
+ * an empty bar is worse than no bar, and a shop that has never opened the settings
+ * page must look untouched.
  *
- * The text scrolls as a marquee, left to right (natural for Arabic). The track holds
- * two identical groups and slides by exactly one group, so the loop has no visible
- * jump. Each group repeats the announcement COPIES times, separated by a dot, and is
- * at least one viewport wide, so several copies are visible side by side on a
- * desktop screen. Only the very first copy is exposed to assistive technology, and
- * visitors who ask for reduced motion get one plain centred line.
+ * The two delivery-offer messages come from the locale dictionaries, so the bar
+ * speaks the visitor's language: Arabic in Arabic, French in French. They take
+ * turns instead of scrolling: each message fades in, stays a few seconds, then the
+ * next one replaces it. A scrolling line cannot be paused on a phone (there is no
+ * hover), and repeated copies crowd and overlap on narrow screens; one centred
+ * message at a time stays readable everywhere. Both messages share one grid cell,
+ * so the bar keeps the height of the taller one and never shifts the page.
+ * Rotation pauses while the bar is hovered or focused, and visitors who ask for
+ * reduced motion get the first message held still.
  *
- * Colours (dark brown background, cream text) are set on `.ann-bar` in MARQUEE_CSS.
- * To reverse the direction, swap the two translateX values in `ann-marquee`.
- * To change the speed, change the duration in `.ann-track` (higher is slower).
- * To show more or fewer copies, change COPIES.
+ * Colours (dark brown background, cream text) are set on `.ann-bar` below.
+ * To change how long each message stays, change ROTATE_MS.
  *
  * Not dismissible. A dismiss control is remembered per visitor, which means state,
  * and an announcement an owner wants seen is usually short-lived enough that the
  * extra machinery is not worth it yet.
  */
+const ROTATE_MS = 4500;
+
+const ROTATOR_CSS = `
+.ann-bar { overflow: hidden; background: #3B2418; color: #F2E8DA; }
+.ann-rotator { display: grid; }
+.ann-msg {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.ann-msg[data-active="true"] { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .ann-msg { transition: none; }
+}
+`;
+
+function RotatingBar({ messages }: { messages: string[] }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || messages.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(
+      () => setActive((i) => (i + 1) % messages.length),
+      ROTATE_MS,
+    );
+    return () => window.clearInterval(id);
+  }, [paused, messages.length]);
+
+  return (
+    <div
+      className="ann-bar py-2 text-sm font-medium"
+      role="status"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <style>{ROTATOR_CSS}</style>
+      <div className="ann-rotator">
+        {messages.map((message, i) => (
+          <p
+            key={message}
+            className="ann-msg"
+            data-active={i === active}
+            aria-hidden={i !== active || undefined}
+          >
+            {message}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function AnnouncementBar() {
+  const { data: settings } = useStoreSettings();
+  const { t } = useI18n();
+  const text = settings?.announcement?.trim();
+
+  if (!settings?.announcement_enabled || !text) return null;
+  return (
+    <RotatingBar
+      messages={[t("announcement.offer.half"), t("announcement.offer.free")]}
+    />
+  );
+}
+
 const COPIES = 4;
 
 const MARQUEE_CSS = `
@@ -79,21 +155,12 @@ function Group({ text, hidden }: { text: string; hidden: boolean }) {
   );
 }
 
-export function AnnouncementBar() {
-  const { data: settings } = useStoreSettings();
-  const text = settings?.announcement?.trim();
-
-  if (!settings?.announcement_enabled || !text) return null;
-  return <MarqueeBar text={text} />;
-}
-
 /**
  * The scrolling band itself, shared with the landing page, whose cash-on-
  * delivery line must scroll the same way without depending on the shop's
  * announcement being switched on.
  */
 export function MarqueeBar({ text }: { text: string }) {
-
   return (
     <div className="ann-bar py-2 text-sm font-medium" role="status">
       <style>{MARQUEE_CSS}</style>
