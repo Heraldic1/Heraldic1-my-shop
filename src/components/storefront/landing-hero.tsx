@@ -1,8 +1,6 @@
 import { Banknote, Eye, Headphones, Truck } from "lucide-react";
 import { MarqueeBar } from "@/components/storefront/announcement-bar";
 import { useI18n } from "@/lib/i18n-context";
-import { formatLandingPrice } from "@/lib/landing";
-import { HALF_SHIPPING_FROM } from "@/lib/delivery";
 import type { StoreSettings } from "@/lib/queries";
 
 /**
@@ -14,8 +12,7 @@ import type { StoreSettings } from "@/lib/queries";
  * seconds whether paying is safe; every line above the fold answers that.
  */
 export function LandingHero({ settings }: { settings: StoreSettings | null }) {
-  const { t, locale } = useI18n();
-  const threshold = settings?.free_shipping_threshold ?? 0;
+  const { t } = useI18n();
 
   const trust = [
     { icon: Banknote, title: t("landing.trustCodTitle"), body: t("landing.trustCodBody") },
@@ -54,20 +51,6 @@ export function LandingHero({ settings }: { settings: StoreSettings | null }) {
               {t("landing.ctaBrowse")}
             </a>
           </div>
-
-          {threshold > 0 && (
-            <p className="mt-5 text-sm font-semibold text-primary">
-              {t("landing.freeShipping", { threshold: formatLandingPrice(threshold, locale) })}
-            </p>
-          )}
-          {threshold > 0 && (
-            <p className="mt-1 text-sm font-semibold text-primary">
-              {t("landing.halfShipping", {
-                from: formatLandingPrice(HALF_SHIPPING_FROM, locale),
-                to: formatLandingPrice(threshold - 1, locale),
-              })}
-            </p>
-          )}
         </div>
       </section>
 
