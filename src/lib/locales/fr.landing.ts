@@ -20,8 +20,6 @@ export const frLanding = {
   "landing.trustInspectBody": "Vous pouvez voir le produit à la réception avant de payer.",
   "landing.trustSupportTitle": "Assistance WhatsApp",
   "landing.trustSupportBody": "Nous répondons avant et après votre commande.",
-  "landing.freeShipping": "Livraison gratuite pour les commandes de plus de {threshold}",
-  "landing.halfShipping": "-50% sur la livraison pour les commandes de {from} à {to}",
   "landing.freeShippingHint":
     "Ajoutez {remaining} à votre commande et la livraison devient gratuite",
   "landing.halfShippingHint":
