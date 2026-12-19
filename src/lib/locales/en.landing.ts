@@ -19,8 +19,6 @@ export const enLanding = {
   "landing.trustInspectBody": "You can see the product at delivery before you pay.",
   "landing.trustSupportTitle": "WhatsApp support",
   "landing.trustSupportBody": "We answer before and after your order.",
-  "landing.freeShipping": "Free delivery on orders over {threshold}",
-  "landing.halfShipping": "-50% on delivery for orders from {from} to {to}",
   "landing.freeShippingHint": "Add {remaining} to your order and delivery becomes free",
   "landing.halfShippingHint": "Add {remaining} to your order and delivery drops to half price",
   "landing.freeLabel": "Free",
