@@ -49,7 +49,7 @@ export const frLanding = {
     "Vous commandez sans rien payer. Quand le livreur vous apporte le produit, vous payez en espèces sur place. Sans carte bancaire et sans prépaiement.",
   "landing.faq2q": "Vers combien de wilayas livrez-vous ?",
   "landing.faq2a":
-    "Nous livrons vers 58 wilayas. La livraison n'est pas encore disponible à Bordj Badji Mokhtar, In Guezzam et Djanet ; à El M'Ghair, livraison à domicile uniquement.",
+    "Nous livrons vers 58 wilayas. La livraison n'est pas encore disponible à Illizi, Tindouf, Bordj Badji Mokhtar et Djanet ; à In Guezzam et El M'Ghair, livraison à domicile uniquement.",
   "landing.faq3q": "Puis-je voir le produit avant de payer ?",
   "landing.faq3a": "Oui, vérifiez votre commande à la réception avant de payer.",
   "landing.faq4q": "Comment confirmer ma commande ?",
