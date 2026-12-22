@@ -46,7 +46,7 @@ export const enLanding = {
     "You order without paying anything. When the courier brings the product, you pay in cash on the spot. No bank card and no prepayment.",
   "landing.faq2q": "How many wilayas do you deliver to?",
   "landing.faq2a":
-    "We deliver to 58 wilayas. Delivery is not yet available in Bordj Badji Mokhtar, In Guezzam and Djanet; in El M'Ghair, home delivery only.",
+    "We deliver to 58 wilayas. Delivery is not yet available in Illizi, Tindouf, Bordj Badji Mokhtar and Djanet; in In Guezzam and El M'Ghair, home delivery only.",
   "landing.faq3q": "Can I see the product before paying?",
   "landing.faq3a": "Yes, inspect your order at delivery before you pay.",
   "landing.faq4q": "How do I confirm my order?",
