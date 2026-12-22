@@ -12,6 +12,7 @@ import {
   orderLandingProducts,
   removeLine,
   resolveLines,
+  selectLandingProducts,
   setLineQuantity,
   type LandingLine,
 } from "./landing";
@@ -109,6 +110,26 @@ describe("orderLandingProducts", () => {
     const neck = product([variant({ id: "a" })], "some-cream", "neck");
     const sun = product([variant({ id: "c" })], "some-serum", "sun");
     expect(orderLandingProducts([neck, sun])).toEqual([neck, sun]);
+  });
+});
+
+describe("selectLandingProducts", () => {
+  it("keeps only the three landing products, featured ad product first", () => {
+    const enzo = product([variant({ id: "a" })], "enzo-keratin-massage-comb-en-4004", "enzo");
+    const bubble = product([variant({ id: "b" })], FEATURED_LANDING_SLUG, "bubble");
+    const sun = product([variant({ id: "c" })], "medicube-zero-pore-moisture-sun-serum", "sun");
+    const dove = product([variant({ id: "d" })], "dove-whole-body-deo-sensitive", "dove");
+    expect(selectLandingProducts([enzo, dove, sun, bubble]).map((p) => p.id)).toEqual([
+      "bubble",
+      "enzo",
+      "sun",
+    ]);
+  });
+
+  it("drops a landing product that is absent instead of substituting another", () => {
+    const enzo = product([variant({ id: "a" })], "enzo-keratin-massage-comb-en-4004", "enzo");
+    const dove = product([variant({ id: "d" })], "dove-whole-body-deo-sensitive", "dove");
+    expect(selectLandingProducts([dove, enzo]).map((p) => p.id)).toEqual(["enzo"]);
   });
 });
 
