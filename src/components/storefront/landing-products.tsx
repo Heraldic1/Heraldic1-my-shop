@@ -33,7 +33,7 @@ export function LandingProducts({
         <p className="mt-1 text-sm text-on-surface-muted">{t("landing.productsSub")}</p>
       </div>
 
-      <div className="product-grid">
+      <div className="landing-grid">
         {available.map((product, index) => (
           <LandingCard key={product.id} product={product} onSelect={onSelect} first={index === 0} />
         ))}
@@ -63,30 +63,42 @@ function LandingCard({
 
   return (
     <article className="flex flex-col overflow-hidden rounded-[16px] border border-outline bg-surface">
-      <div className="grid aspect-square place-items-center bg-surface-high">
+      {/* Photo and title go straight to the product page; the order button
+          below stays outside the link so ordering never navigates away. */}
+      <Link
+        to="/product/$slug"
+        params={{ slug: product.slug }}
+        className="grid aspect-[4/3] place-items-center bg-surface-high"
+        aria-label={name}
+      >
         {image ? (
           <img
             src={image}
             alt={name}
             // The first card is the ad product the visitor clicked: load it
             // immediately instead of waiting for scroll, like the home hero.
+            // object-contain keeps the photo at its original proportions.
             loading={first ? "eager" : "lazy"}
             fetchPriority={first ? "high" : "auto"}
             decoding="async"
-            className="size-full object-cover"
+            className="size-full object-contain"
           />
         ) : (
           <ImageOff size={44} aria-hidden="true" />
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-display text-base font-semibold leading-snug">{name}</h3>
+        <h3 className="font-display text-lg font-semibold leading-snug">
+          <Link to="/product/$slug" params={{ slug: product.slug }} className="hover:underline">
+            {name}
+          </Link>
+        </h3>
         {benefit && <p className="text-xs leading-relaxed text-on-surface-muted">{benefit}</p>}
 
         {variant && (
           <span className="mt-1 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-lg font-bold" dir="ltr">
+            <span className="text-2xl font-bold" dir="ltr">
               {formatLandingPrice(variant.price, locale)}
             </span>
             {sale && (
