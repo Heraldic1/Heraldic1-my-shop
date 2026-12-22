@@ -51,6 +51,7 @@ export const enStorefront = {
   "checkout.wilaya.noDelivery": "Delivery unavailable",
   "checkout.wilaya.noDeliveryNote": "Delivery is currently unavailable in: {names}.",
   "checkout.wilaya.homeOnlyNote": "{names}: home delivery only.",
+"checkout.wilaya.homeOnlySelected": "Home delivery only in this wilaya.",
   "checkout.communeHint": "Start typing to see the communes",
   "store.related": "You may also like",
   "store.zoom": "Enlarge photo",
