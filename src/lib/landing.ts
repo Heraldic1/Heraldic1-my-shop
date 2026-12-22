@@ -46,6 +46,19 @@ export function orderLandingProducts(products: CatalogueProduct[]): CataloguePro
   return [featured, ...products.filter((p) => p !== featured)];
 }
 
+/** The only products /landing shows; prices/stock resolve live as before. */
+const LANDING_SLUGS = [
+  "enzo-keratin-massage-comb-en-4004",
+  "medicube-pdrn-pink-collagen-bubble-serum",
+  "medicube-zero-pore-moisture-sun-serum",
+] as const;
+
+/** Keep only the landing products, featured ad product first. */
+export function selectLandingProducts(products: CatalogueProduct[]): CatalogueProduct[] {
+  const slugs: readonly string[] = LANDING_SLUGS;
+  return orderLandingProducts(products.filter((p) => slugs.includes(p.slug)));
+}
+
 /** The variant a landing order starts from: first in stock, else the first. */
 export function defaultVariant(product: CatalogueProduct): CatalogueVariant | null {
   const variants = sortVariants(product.product_variants);
@@ -160,7 +173,6 @@ export type LandingBundle = {
 
 export const LANDING_BUNDLES: LandingBundle[] = [
   {
-    // 23740 DZD at 2026-12-16 prices: free delivery, all high-stock items.
     id: "free-stocked",
     nameKey: "landing.bundleStocked",
     items: [
@@ -170,13 +182,11 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 21200 DZD: four combs alone clear the free threshold.
     id: "free-enzo",
     nameKey: "landing.bundleEnzo",
     items: [{ slug: "enzo-keratin-massage-comb-en-4004", quantity: 4 }],
   },
   {
-    // 26030 DZD at 2026-12-16 prices: free delivery with the full care mix.
     id: "free-care",
     nameKey: "landing.bundleCare",
     items: [
@@ -188,7 +198,6 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 18440 DZD at 2026-12-16 prices: half-price tier, all high-stock items.
     id: "half-stocked",
     nameKey: "landing.bundleHalfStocked",
     items: [
@@ -198,7 +207,6 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 21680 DZD at 2026-12-16 prices: care mix with Gua Sha clears the free threshold.
     id: "free-care-light",
     nameKey: "landing.bundleCareLight",
     items: [
@@ -210,7 +218,6 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 26280 DZD at 2026-12-16 prices: free tier from high-stock items only.
     id: "free-duo",
     nameKey: "landing.bundleFreeDuo",
     items: [
@@ -220,8 +227,7 @@ export const LANDING_BUNDLES: LandingBundle[] = [
     ],
   },
   {
-    // 20980 DZD at 2026-12-16 prices: clears the free threshold; high-stock items only.
-    // Bundle names carry no delivery-tier promise: the badge is computed from the live total.
+    // Bundle names promise no tier: the badge comes from the live total.
     id: "half-duo",
     nameKey: "landing.bundleHalfDuo",
     items: [
