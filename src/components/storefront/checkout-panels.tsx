@@ -4,7 +4,13 @@ import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
-import { homeOnlyWilayas, noDeliveryWilayas, NO_DELIVERY_CODES, WILAYAS } from "@/lib/wilayas";
+import {
+  homeOnlyWilayas,
+  isHomeOnlyWilaya,
+  noDeliveryWilayas,
+  NO_DELIVERY_CODES,
+  WILAYAS,
+} from "@/lib/wilayas";
 import { useStoreSettings } from "@/lib/queries";
 import { useCommunes } from "@/lib/communes";
 import type { CheckoutForm } from "@/lib/checkout-form";
@@ -139,6 +145,11 @@ export function AddressFields({
         {t("checkout.wilaya.noDeliveryNote", { names: names(noDeliveryWilayas()) })} {" "}
         {t("checkout.wilaya.homeOnlyNote", { names: names(homeOnlyWilayas()) })}
       </p>
+      {isHomeOnlyWilaya(form.wilaya) ? (
+      <p className="rounded-[10px] bg-surface-mid px-3 py-2 text-xs font-semibold text-on-surface">
+        {t("checkout.wilaya.homeOnlySelected")}
+      </p>
+    ) : null}
 
       <Field label={t("checkout.address")} hint={t("checkout.addressHint")} required>
         <Textarea
