@@ -118,14 +118,14 @@ export function wilayaLabel(name: string | null | undefined, locale: Locale): st
 }
 
 /**
- * Wilayas the carrier (PACKERSDZ) does not serve at all: Bordj Badji Mokhtar,
- * In Guezzam and Djanet. They stay visible in the picker, marked unavailable,
+ * Wilayas the carrier (ZR Express) does not serve at all: Illizi, Tindouf,
+ * Bordj Badji Mokhtar and Djanet. They stay visible in the picker, marked unavailable,
  * so a buyer there sees why instead of ordering into a void.
  */
-export const NO_DELIVERY_CODES: ReadonlySet<number> = new Set([50, 54, 56]);
+export const NO_DELIVERY_CODES: ReadonlySet<number> = new Set([33, 37, 50, 56]);
 
-/** Wilayas served by home delivery only, with no office pickup: El M'Ghair. */
-export const HOME_ONLY_CODES: ReadonlySet<number> = new Set([57]);
+/** Wilayas served by home delivery only, with no office pickup: In Guezzam and El M'Ghair. */
+export const HOME_ONLY_CODES: ReadonlySet<number> = new Set([54, 57]);
 
 export function isNoDeliveryWilaya(name: string | null | undefined): boolean {
   const w = wilayaByName(name);
