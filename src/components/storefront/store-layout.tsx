@@ -16,12 +16,19 @@ import { BrandStyle } from "./brand-style";
  * `page-bottom-pad` keeps page content clear of the fixed bottom tab bar on
  * mobile; the tab bar is hidden at 1024px and above.
  */
-export function StoreLayout({ children }: { children: React.ReactNode }) {
+export function StoreLayout({
+  children,
+  hideAnnouncement = false,
+}: {
+  children: React.ReactNode;
+  /** /landing carries the offer in its own scrolling marquee instead. */
+  hideAnnouncement?: boolean;
+}) {
   return (
     <div className="flex min-h-dvh flex-col">
       <BrandStyle />
       <DemoBanner />
-      <AnnouncementBar />
+      {!hideAnnouncement && <AnnouncementBar />}
       <SiteHeader />
       <main className="page-bottom-pad flex-1 lg:pb-0">{children}</main>
       <SiteFooter />
