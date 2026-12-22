@@ -48,6 +48,7 @@ export const arStorefront = {
   "checkout.wilaya.noDelivery": "التوصيل غير متوفر",
   "checkout.wilaya.noDeliveryNote": "التوصيل غير متوفر حالياً في: {names}.",
   "checkout.wilaya.homeOnlyNote": "{names}: التوصيل إلى المنزل فقط.",
+    "checkout.wilaya.homeOnlySelected": "يوجد توصيل فقط للمنزل في هذه الولاية.",
   "checkout.communeHint": "ابدأ الكتابة لترى البلديات",
   "store.related": "قد يعجبك أيضاً",
   "store.zoom": "تكبير الصورة",
