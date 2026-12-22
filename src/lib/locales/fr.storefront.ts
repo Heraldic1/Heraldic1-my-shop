@@ -51,6 +51,7 @@ export const frStorefront = {
   "checkout.wilaya.noDelivery": "Livraison indisponible",
   "checkout.wilaya.noDeliveryNote": "La livraison est actuellement indisponible dans : {names}.",
   "checkout.wilaya.homeOnlyNote": "{names} : livraison à domicile uniquement.",
+  "checkout.wilaya.homeOnlySelected": "Livraison à domicile uniquement dans cette wilaya.",
   "checkout.communeHint": "Commencez à taper pour voir les communes",
   "store.related": "Vous aimerez aussi",
   "store.zoom": "Agrandir la photo",
