@@ -20,7 +20,7 @@ import { translate } from "@/lib/i18n";
 import {
   defaultVariant,
   mergeLine,
-  orderLandingProducts,
+  selectLandingProducts,
   removeLine,
   resolveLines,
   setLineQuantity,
@@ -37,8 +37,10 @@ import {
  * Multi-product cash-on-delivery landing page for ad traffic.
  *
  * Same store, same catalogue, same order pipeline as the product pages — the
- * difference is presentation: every in-stock product on one page, with cash
- * on delivery stated at every step. Orders placed here are store orders.
+* difference is presentation: the three landing products (see selectLandingProducts)
+ * on one page, with cash on delivery stated at every step and a scrolling
+ * marquee carrying the delivery offer instead of the shop-wide rotating bar.
+ * Orders placed here are store orders.
  */
 const LANDING_FILTERS = { ...EMPTY_FILTERS, inStockOnly: true };
 
@@ -62,7 +64,7 @@ export const Route = createFileRoute("/landing")({
     }
     // The featured (ad) product's photo is the first thing a visitor looks
     // for; returning it lets the head preload it with the HTML.
-    const featured = orderLandingProducts(
+    const featured = selectLandingProducts(
       [...(first?.products ?? []), ...(second?.products ?? [])].filter(
         (product) => totalStock(product) > 0,
       ),
@@ -109,7 +111,7 @@ function LandingPage() {
 
   // Featured (ad) product first: the first card is what the visitor clicked,
   // and the order form below starts from it too.
-  const products = orderLandingProducts(
+  const products = selectLandingProducts(
     [...(first.data?.products ?? []), ...(second.data?.products ?? [])].filter(
       (product) => totalStock(product) > 0,
     ),
@@ -169,7 +171,7 @@ function LandingPage() {
   };
 
   return (
-    <StoreLayout>
+    <StoreLayout hideAnnouncement>
       <LandingHero settings={settings} />
 
       {first.isPending ? (
