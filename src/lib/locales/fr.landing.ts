@@ -4,7 +4,7 @@ export const frLanding = {
   "landing.metaDescription":
     "Des produits de soin disponibles dès maintenant, avec paiement à la livraison et livraison vers 58 wilayas. Commandez aujourd'hui et payez en espèces à la réception.",
   "landing.marquee":
-    "Paiement à la livraison • Livraison vers 58 wilayas • Payez seulement à la réception",
+    "Livraison vers 58 wilayas • Paiement à la livraison • Livraison à moitié prix dès 15000 DA, gratuite dès 20000 DA",
   "landing.headline": "Votre peau mérite le meilleur… et le paiement à la livraison",
   "landing.subline":
     "Commandez aujourd'hui et payez en espèces à la livraison. Sans carte bancaire et sans prépaiement — voyez le produit avant de payer.",
