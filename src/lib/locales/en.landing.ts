@@ -4,7 +4,7 @@ export const enLanding = {
   "landing.metaDescription":
     "Care products available now, with cash on delivery and delivery to 58 wilayas. Order today and pay in cash when your parcel arrives.",
   "landing.marquee":
-    "Cash on delivery • Delivery to 58 wilayas • Pay only when your parcel arrives",
+    "Delivery to 58 wilayas • Cash on delivery • Half-price delivery from 15000 DZD, free from 20000 DZD",
   "landing.headline": "Your skin deserves the best… and cash on delivery",
   "landing.subline":
     "Order today and pay cash on delivery. No bank card and no prepayment — see the product before you pay.",
